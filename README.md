@@ -18,6 +18,6 @@ Then open http://localhost:8000. Opening `index.html` directly from disk does no
 
 ## Good to know
 
-- Files ending in `-m.webp` are the lighter versions for phones.
+- Files ending in `-m.webp` are the lighter versions for phones. `-p.webp` are the middle parts that an upright phone sees, in full sharpness.
 - `tea-invite.mp4` is the bridal shower film.
 - The page asks search engines not to list it (`robots` tag in `index.html`). Remove that tag to be listed.
