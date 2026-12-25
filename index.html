@@ -14,12 +14,13 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;margin:0
 </style></head><body>
 <style>
 #walk{background:linear-gradient(#0c0f0c 50%,var(--paper) 50%);height:585vh;position:relative}
-#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0c0f0c url(hero.webp) 50% 50%/cover}
-@media(max-width:699px){#stage{background-image:url(hero-m.webp)}}
-@media(min-aspect-ratio:178/100){#stage{background-position:50% 62%}}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0c0f0c}
+/* while the scene loads: its own first frame, in exactly the same framing, over a tiny blur that is there at once */
+#stage::before{content:"";position:absolute;inset:0;background:url(opening.webp) 50% 62%/cover,url(data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAAAwBgCdASowABsAPu1cp04ppKMiMBqqqTAdiWUAt+vax/VJR+Wk2JCnoxGdKXToyxhJpBYQ9ywhIUIAAP7sSbseq5Gmglifj64uE4l/OtIrPNopM/qXQzxHh/7kwJ40WP/g33a1DO+nW7kFzFMA4XSvhvlLqtiap2U07r+TiBL8dYQJu9WEg8GG1a2dq+iCsbl/q5ugxOWC8CW+RRo/XmHFh0kKWJTemMZT1RNi+xdI+alQ85AQiCuQAAA=) 50% 62%/cover}
+@media(max-aspect-ratio:7/10){#stage::before{background-image:url(opening-p.webp);background-color:#23241d}}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){#stage::before{transform:scale(1.02);transform-origin:50% 62%}}
 #c{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s}#c.on{opacity:1}
-#title{position:absolute;inset:0;color:#fff;text-align:center;pointer-events:none;animation:in 1.8s .3s both ease-out}
-@keyframes in{from{opacity:0}}
+#title{position:absolute;inset:0;color:#fff;text-align:center;pointer-events:none;opacity:0;transition:opacity 1.6s ease-out}#stage.go #title{opacity:1}
 #title h1{position:absolute;left:0;right:0;bottom:14.9%;letter-spacing:.08em;font:400 min(5.2vw,9.24vh)/1 Giovanna,"Cormorant Garamond",Georgia,serif;text-transform:uppercase;text-shadow:0 0 .35em #0005}
 #title h1 span{display:block;width:max-content;margin:auto;padding-left:.08em}#title h1 span,#title p{transform-origin:50% 50%}#title h1 .n{color:#a8925a}
 #title p{position:absolute;left:24px;right:24px;bottom:4.3%;margin:0;font:500 max(17px,min(1.5vw,2.67vh))/1.3 "Cormorant Garamond",Georgia,serif;text-shadow:0 0 .6em #0009}
@@ -199,7 +200,7 @@ if(gl){
  const NEXT=[[1,2,3,4,5],[0,3,2,7,4],[0,4,1,2],[0,1,4,3],[0,2,3,5],[6,4,0],[5,0,4],[1,0]];
  let PACE='live';const pace=()=>PACE=location.hash.slice(1)||'live';pace();addEventListener('hashchange',pace);
  // the hand near a candle: how near (0..1) and where each flame stands on the screen. SHY -1: burns lower, 1: burns higher, 0: takes no notice
- let SHY=-1,hand2=null;const near2=Array(11).fill(0),spot=[],pools=new Float32Array(44);self.setShy=v=>{if([-1,0,1].includes(v))SHY=v};
+ let SHY=1,hand2=null;const near2=Array(11).fill(0),spot=[],pools=new Float32Array(44);self.setShy=v=>{if([-1,0,1].includes(v))SHY=v};
  let st=[0,3,1,2,0,4,1,0,2,0,3],gust=0,beat=0;
  // painted by hand means changing in steps, not gliding: eight drawings a second
  const flicker=now=>{if(now-beat<(PACE==='slow'?210:125))return;beat=now;if(--gust<-24&&Math.random()<.05)gust=3;st=st.map((x,i)=>{if(near2[i]>.25&&hand2&&spot[i]&&Math.random()<near2[i]*.8){const away=hand2[0]*dpr<spot[i][0]?2:3,o=SHY<0?[7,1,7,away]:[5,6,5,0];return o[Math.random()*o.length|0]}if(Math.random()>(gust>0?.95:.62))return x;const o=gust>0?[2,2,4,7]:NEXT[x];return o[Math.random()*o.length|0]})};
@@ -323,14 +324,14 @@ if(gl){
  let gold=0,ember=0,emberTo=1,emberBeat=0;self.setGold=v=>{v=+v;if(v!==gold){gold=v;for(const l of LN)l.tx=null}};
  const breathe=()=>{if(gold!==2)return ember=0;if(calm)return ember=.78;const n=performance.now();if(n-emberBeat>125){emberBeat=n;emberTo=.76+.13*Math.sin(n/1500)+.05*Math.sin(n/610)+(Math.random()-.5)*.09}ember+=(emberTo-ember)*.16;return ember};const gilt=l=>gold&&full&&LN.indexOf(l)<3&&l.on&&!l.gone;
  const behind=l=>l.on&&!l.gone&&l.e.id!=='wick'&&l.d>D.couple;
- function text(p){if(p>.002||self.arranging)$('title').style.animation='none';
+ function text(p){if(p>.002||self.arranging)$('title').style.transition='none';
   $('title').style.setProperty('--foot',1-sm(.02,.09,p));
   if(full&&vineAt){gild();glow()}shimmer();
   for(const l of LN){if(!l.on){l.v=null;continue}
    // a text dragged right off the first screen is meant to be gone
    l.gone=!self.arranging&&(Math.abs(l.x+l.dx-innerWidth/2)>innerWidth/2+l.w*l.s/2||Math.abs(l.y+l.dy-$('stage').clientHeight/2)>$('stage').clientHeight/2+l.h*l.s/2);const v=place(l);l.v=v;l.e.style.visibility=v&&!l.gone?'':'hidden';if(!v)continue;
    l.e.style.transform=`translate(${v.x-l.ox}px,${v.y-l.oy}px) scale(${v.z})`;l.e.style.opacity=behind(l)||gilt(l)?0:v.a}
-  const h=sm(.92,.98,p);$('stage').style.background=p>.96?'var(--paper)':'';$('hello').style.opacity=h;$('hello').style.transform=`scale(${.94+.06*h})`;self.onFrame&&onFrame(p)}
+  const h=sm(.92,.98,p);$('hello').style.opacity=h;$('hello').style.transform=`scale(${.94+.06*h})`;self.onFrame&&onFrame(p)}
  // a text further away than the couple is painted into the scene, so they stand in front of it
  const up=(o,c)=>{o.t=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,o.t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);for(const w of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)};
  const inScene=l=>{const v=place(l);if(!v)return;if(!l.tx||l.txd!==dpr||gilt(l)&&l.txb!==l.d>D.couple){l.txb=l.d>D.couple;const au=gilt(l);const s=getComputedStyle(l.e),fs=parseFloat(s.fontSize),q=Math.min(3*dpr,3800/(l.w+fs)),c=document.createElement('canvas');l.pw=l.w+fs;l.ph=l.h+fs*.8;c.width=Math.ceil(l.pw*q);c.height=Math.ceil(l.ph*q);const g=c.getContext('2d');g.scale(q,q);
@@ -356,8 +357,8 @@ if(gl){
   const i=1;if($('walk').getBoundingClientRect().bottom<0)return;if(dt>.03&&now-start>2500){if(++slow>40&&cap>1.2){cap-=.4;slow=0}}else slow=Math.max(0,slow-.5);if(!calm&&PACE!=='still')flicker(now);else st.fill(0);draw(at,0,i);text(at)}
  self.heroSeek=(p,i=1,t=2)=>{force=1;draw(p,t,i);text(p)};
  if(!calm)addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=1-e.clientX/innerWidth*2;my=1-e.clientY/innerHeight*2;hand2=[e.clientX,e.clientY]}});document.documentElement.addEventListener('pointerleave',()=>{mx=my=0;hand2=null});
- Promise.all(Object.entries(LY).map(([k,l])=>tex(l,k))).then(()=>{$('load').style.opacity=0;requestAnimationFrame(()=>cv.classList.add('on'));self.heroReady=1;if(!self.inSim)setHero(true);requestAnimationFrame(tick)}).catch(e=>{console.error(e);cv.remove();$('load').remove();$('hello').style.opacity=0});
-}else{cv.remove();$('load').remove();$('hello').style.opacity=0}
+ Promise.all(Object.entries(LY).map(([k,l])=>tex(l,k))).then(()=>Promise.race([document.fonts?Promise.all([document.fonts.load('40px Giovanna'),document.fonts.load('500 20px "Cormorant Garamond"')]):0,new Promise(y=>setTimeout(y,1800))]).catch(()=>{})).then(()=>{$('load').style.opacity=0;requestAnimationFrame(()=>cv.classList.add('on'));self.heroReady=1;if(!self.inSim)setHero(true);requestAnimationFrame(tick);setTimeout(()=>$('stage').classList.add('go'),350)}).catch(e=>{console.error(e);cv.remove();$('load').remove();$('hello').style.opacity=0;$('stage').classList.add('go')});
+}else{cv.remove();$('load').remove();$('stage').classList.add('go')}
 }
 </script><script>
 {
