@@ -76,7 +76,7 @@ if(matchMedia('(pointer:coarse)').matches){const r=self.roll=document.getElement
 #tea .txt{left:8.5vw;width:min(43vw,820px);color:#4a5672;opacity:var(--say);transform:translateY(calc((1 - var(--say))*18px))}
 #tea .txt h2{font:400 clamp(44px,min(7vw,13svh),136px)/.98 Giovanna,"Cormorant Garamond",Georgia,serif;letter-spacing:.01em;color:var(--blue);text-wrap:balance}
 #tea .txt p{margin:.5em 0 0;color:#34497a;font:italic 500 clamp(19px,min(1.85vw,3.5svh),36px)/1.32 "Cormorant Garamond",Georgia,serif;max-width:17em;text-wrap:balance;transition:opacity .5s}
-#letter{left:var(--x);top:50%;border:0;padding:0;background:none;opacity:var(--let);transform:translate(-50%,-50%) translateY(calc(var(--ty)*(1 - var(--open)) + (1 - var(--let))*var(--H)*.09)) scale(calc(var(--s) + (1 - var(--s))*var(--open))) rotate(calc((1 - var(--let))*-2.4deg)) translateY(calc(var(--hov)*-2.6%)) scale(calc(1 + var(--hov)*.05)) perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));will-change:transform;pointer-events:none}
+#letter{left:var(--x);top:50%;border:0;padding:0;background:none;opacity:var(--let);transform:translate(-50%,-50%) translateY(calc(var(--ty)*(1 - var(--open)) + (1 - var(--let))*var(--H)*var(--rise,.09))) scale(calc(var(--s) + (1 - var(--s))*var(--open))) rotate(calc((1 - var(--let))*-2.4deg)) translateY(calc(var(--hov)*-2.6%)) scale(calc(1 + var(--hov)*.05)) perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));will-change:transform;pointer-events:none}
 #letter::before{content:"";position:absolute;inset:1.2%;border-radius:4px;box-shadow:0 calc(26px + var(--hov)*34px) calc(60px + var(--hov)*40px) #7a4b3a66,0 calc(5px + var(--hov)*9px) calc(14px + var(--hov)*16px) #7a4b3a40;opacity:calc(1 - var(--wet)*1.2)}
 #letter .leaf{position:absolute;inset:0;-webkit-mask:url(tea-edge.webp) 50% 50%/var(--m) var(--m);mask:url(tea-edge.webp) 50% 50%/var(--m) var(--m);--m:calc(130% - var(--wet)*30%);overflow:hidden;border-radius:4px}
 #letter video,#letter .leaf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -92,7 +92,7 @@ if(matchMedia('(pointer:coarse)').matches){const r=self.roll=document.getElement
 #foot div{opacity:0;transition:opacity 1.4s .3s}#foot.in div{opacity:1}#foot div{border-top:1px solid #34497a40;padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40px}#foot p{margin:0}#foot b{display:block;font-weight:600;color:var(--blue)}
 #foot a{color:inherit;text-decoration:none;white-space:nowrap}#foot a:hover{text-decoration:underline;text-underline-offset:3px}#foot a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 @media(max-aspect-ratio:1/1){#foot{padding:26px 24px 34px;text-align:center}#foot div{flex-direction:column;align-items:center;gap:16px;padding-top:26px}#foot a{display:inline-block;padding:6px 4px}#foot b+a{padding-top:0}}
-@media(max-aspect-ratio:1/1){#tea .sky{left:-2%;width:104%;height:60%}#tea .txt{left:24px;right:24px;width:auto;text-align:center}#tea .txt h2{font-size:clamp(34px,min(11.4vw,var(--H)*.08),84px)}#tea .txt p{margin:.45em auto 0;font-size:clamp(21px,min(6.3vw,var(--H)*.041),44px);line-height:1.22}
+@media(max-aspect-ratio:1/1){#tea{--rise:.34}#tea .sky{left:0;width:100%;height:46%;background-size:auto 100%;background-position:14% 0}#tea .txt{left:24px;right:24px;width:auto;text-align:center}#tea .txt h2{font-size:clamp(40px,min(18vw,var(--H)*.092),124px);line-height:.95;max-width:5em;margin:0 auto}#tea .txt p{margin:.7em auto 0;font-size:clamp(18px,min(5.4vw,var(--H)*.0285),36px);line-height:1.3}#foot{box-shadow:0 -5px 26px #7a4b3a38}
 }
 </style>
 <main id="paper"><section id="shower" aria-label="Bridal shower for Amanda Setareh"><div class="in"><div id="tea">
@@ -112,8 +112,9 @@ let from=0,tabbed=false,over=false,hov=0,hx=0,hy=0,rx=0,ry=0,pose=0,poseAt=0,nud
 let open=0,part=0,wet=0,want=0,q=-1,seen='';
 // the letter is laid out at its opened size and shown smaller while it is sealed
 const fit=()=>{const W=tea.clientWidth,H=tea.clientHeight;if(!W)return;const tall=H>W,S=(k,v)=>box.style.setProperty(k,v);let h,c,ty=0;
- if(tall){// words above, the letter under them. Opened, it fills the width of the phone
-  txt.style.top=H*.055+'px';const y0=H*.055+txt.offsetHeight+H*.03;h=Math.max(W,Math.min(H*9/16,W*1.12))*16/9;c=Math.min(H*.965-y0,W*.78*16/9);ty=y0+c/2-H/2;tea.style.setProperty('--x','50%')}
+ if(tall){// words above, the letter under them. Opened, it comes up and fills the width of the phone
+  // and it rises out of the lower edge: as wide as the phone allows, but never so low that the seal is not whole
+  const t0=H*.115,y0=t0+txt.offsetHeight+H*.055;txt.style.top=t0+'px';h=Math.max(W,Math.min(H*9/16,W*1.12))*16/9;c=Math.min(W*.9*16/9,(H*.965-y0)/.625);ty=Math.max(y0+c/2,Math.min(H*.85,H*.965-c*.125))-H/2;tea.style.setProperty('--x','50%')}
  else{// words on the left, the letter on the right
   txt.style.top=Math.max(12,(H-txt.offsetHeight)/2)+'px';h=Math.min(H*.985,W*.42*16/9);c=Math.min(H*.58,W*.24*16/9);tea.style.setProperty('--x','71%')}
  box.style.height=h+'px';box.style.width=h*9/16+'px';S('--s',c/h);S('--ty',ty+'px')};
