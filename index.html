@@ -63,7 +63,7 @@ if(matchMedia('(pointer:coarse)').matches){const r=self.roll=document.getElement
 #up i::after{-webkit-mask:linear-gradient(#0000,#000 28%,#000 48%,#0000 80%) 0 0/100% 260% no-repeat;mask:linear-gradient(#0000,#000 28%,#000 48%,#0000 80%) 0 0/100% 260% no-repeat;-webkit-mask-position:0 -8%;mask-position:0 -8%}
 #up.on i{animation:lift 5.600s cubic-bezier(.3,.1,.3,1) infinite}#up.on i::after{animation:rise 5.600s cubic-bezier(.45,.05,.45,.95) infinite}
 @keyframes rise{0%{-webkit-mask-position:0 -8%;mask-position:0 -8%}88%,100%{-webkit-mask-position:0 112%;mask-position:0 112%}}@keyframes lift{0%{transform:translateY(20px);opacity:0}24%{opacity:1}72%{transform:translateY(0);opacity:1}94%,100%{transform:translateY(-5px);opacity:0}}
-@media(max-aspect-ratio:1/1){#up{display:flex}#title.full #where{display:none!important}}#up.on{opacity:1;transition:opacity 2s}@media(prefers-reduced-motion:reduce){#up.on i,#up.on i::after{animation:none;-webkit-mask:none;mask:none}}
+@media(max-aspect-ratio:1/1){#title:not(.full) h1{bottom:auto;top:13.4%}#title:not(.full) h1 span+span{display:inline-block;margin:.09em .12em 0}#title:not(.full) p{bottom:auto;top:8%;font-size:max(16px,4.3vw)}#up{display:flex}#title.full #where{display:none!important}}#up.on{opacity:1;transition:opacity 2s}@media(prefers-reduced-motion:reduce){#up.on i,#up.on i::after{animation:none;-webkit-mask:none;mask:none}}
 #load{position:absolute;left:0;bottom:0;height:2px;width:0;background:#c9a35a;transition:width .3s,opacity .6s}
 </style>
 <section id="walk" aria-label="A painting you walk into"><div id="stage">
@@ -421,7 +421,7 @@ if(gl){
  self.heroSeek=(p,i=1,t=2)=>{force=1;draw(p,t,i);text(p)};
  if(!calm)addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=1-e.clientX/innerWidth*2;my=1-e.clientY/innerHeight*2;hand2=[e.clientX,e.clientY]}});document.documentElement.addEventListener('pointerleave',()=>{mx=my=0;hand2=null});
  Promise.all(Object.entries(LY).map(([k,l])=>tex(l,k))).then(()=>Promise.race([document.fonts?Promise.all([document.fonts.load('40px Giovanna'),document.fonts.load('500 20px "Cormorant Garamond"')]):0,new Promise(y=>setTimeout(y,1800))]).catch(()=>{})).then(()=>{$('load').style.opacity=0;requestAnimationFrame(()=>cv.classList.add('on'));self.heroReady=1;if(!self.inSim)setHero(true);requestAnimationFrame(tick);setTimeout(()=>$('stage').classList.add('go'),350)}).catch(e=>{console.error(e);cv.remove();$('load').remove();$('hello').style.opacity=0;$('stage').classList.add('go')});
-}else{cv.remove();$('load').remove();$('stage').classList.add('go');$('up').classList.add('on')}
+}else{cv.remove();$('load').remove();$('stage').classList.add('go');$('up').classList.add('on');if(innerWidth<innerHeight)document.querySelector('#title p').textContent='Saturday, October 30, 2027'}
 }
 </script><script>
 {
