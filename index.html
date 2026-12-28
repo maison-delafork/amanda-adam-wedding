@@ -306,7 +306,7 @@ if(gl){
   // from across the room it is a simple sketch; walking closer, strokes finish it, then daylight spreads from the arch
   if(dt<1)lay(LY.psim,pr,po);if(dt>0&&lit<1)lay(LY.pdim,pr,{...po,rv:dt<1?[dt,.13]:null});if(lit>0)lay(LY.pic,pr,{...po,ex:1.03,rv:lit<1?[lit,.85]:null});
   const Rr=rect(LY.room.r,s,4);
-  if(!arr){const up=PHONE&&vw<vh,nr=up?sm(1.01,1.3,s):sm(1.06,2.1,s);if(up)lay(LY.roomp,rect(LY.roomp.r,s,4),{open:nr,mask:LY.ropenp});else lay(LY.room,Rr,{open:nr,mask:LY.ropen});if(nr>0)lay(LY.rnear,rect(LY.rnear.r,s,4),{al:nr});for(let i=5;i<11;i++)flame(i,s,4,1)}
+  if(!arr){const up=PHONE&&vw<vh,nr=up?1:sm(1,1.16,s);if(up)lay(LY.roomp,rect(LY.roomp.r,s,4),{open:nr,mask:LY.ropenp});else lay(LY.room,Rr,{open:nr,mask:LY.ropen});if(nr>0)lay(LY.rnear,rect(LY.rnear.r,s,4),{al:nr});for(let i=5;i<11;i++)flame(i,s,4,1)}
   const back=LN.filter(behind).sort((a,b)=>b.d-a.d);const write=a=>{for(const l of a){const v=inScene(l);if(!v)continue;lay(l,v.R,{al:v.al});if(l.gl&&ember>0)lay(l.gl,v.R,{al:v.al*ember});if(l.gl&&shine)lay(l.gl,v.R,{al:v.al*shine[2],band:shine})}};breathe();write(back);const front=LN.filter(l=>gilt(l)&&!behind(l)).sort((a,b)=>b.d-a.d);
   const zc=near(D.couple);if(zc&&zc<9)lay(LY.couple,rect(LY.couple.r,zc,D.couple),{al:1-sm(4,8,zc),ex:mix(1,.8,sm(1.5,4,zc)),near:PHONE&&vw<vh?sm(1.02,1.4,zc):sm(1.05,2.1,zc)});
   write(front.filter(l=>l.d>=D.candle));
