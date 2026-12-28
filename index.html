@@ -16,7 +16,7 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;margin:0
    stands still and the site scrolls inside this box. The one pixel too much keeps Chrome from treating the box as the page */
 @media(pointer:coarse){html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 #rollbox{position:fixed;left:0;right:0;top:0;bottom:-1px;overflow:hidden scroll;overscroll-behavior:none;scrollbar-width:none;-webkit-tap-highlight-color:transparent}#rollbox::-webkit-scrollbar{display:none}
-#walk{height:calc(var(--H)*5.85)!important}}
+#walk{height:calc(var(--H)*4.4)!important}}
 </style></head><body><div id="rollbox"><script>
 // phones: one height for the whole visit. Only turning the phone sets a new one at once; anything else waits until the finger rests
 if(matchMedia('(pointer:coarse)').matches){const r=self.roll=document.getElementById("rollbox"),d=document.documentElement,m=document.querySelector('meta[name=theme-color]');
@@ -200,7 +200,7 @@ let was=0;const tick=n=>{requestAnimationFrame(tick);const dt=Math.min(.05,(n-wa
 const ro=new ResizeObserver(fit);ro.observe(tea);ro.observe(txt); // the words change height when their font arrives
 document.fonts&&document.fonts.ready.then(fit);fit();requestAnimationFrame(tick);
 // fetch the film a little before it is needed
-new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){clip.preload='auto';clip.load();o.disconnect()}},{rootMargin:'0px'}).observe(tea);
+self.film=()=>{self.film=null;clip.preload='auto';clip.load()};new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){self.film?.();o.disconnect()}},{rootMargin:'0px'}).observe(tea);
 }
 </script>
 <script>
@@ -281,10 +281,12 @@ if(gl){
  // how far the head moves, in picture pixels, and the small margin that keeps the edges of the painting out of sight
  const MOUSE=!calm&&matchMedia('(hover:hover) and (pointer:fine)').matches,SWAY=[56,24],OVER=MOUSE?1.02:1;
  const D={wall:4,couple:1.75,candle:1.3};
+ // on phones the approach fades out instead of stopping dead when the frame has left the screen
+ const soft=q=>q<.85?Math.max(0,q):q>1.15?1:1-(1.15-q)**2/.6;
  function draw(p,t,intro){
   size();const key=innerWidth+'x'+$('stage').clientHeight;if(key!==mk){mk=key;measure()}const k=Math.max(vw/W,vh/H)*OVER,m=0,sw=vw/k,sh=vh/k;
   // walk to the exact centre of the framed picture, then keep leaning in slowly
-  const S=Math.max(sw/398,1.03*sh/498),w0=cl(p/.65),w=w0*w0/(w0+.09)*1.09,arr=w0>=1,s=Math.exp(Math.log(S)*(w*.7+.3*w*w))*(1+.16*sm(.62,1,p)),go=4*(1-1/s);
+  const S=Math.max(sw/398,1.03*sh/498),w0=PH?soft(p/.65):cl(p/.65),w=w0*w0/(w0+.09)*1.09,arr=w0>=1,s=Math.exp(Math.log(S)*(w*.7+.3*w*w))*(1+.16*sm(.62,1,p)),go=4*(1-1/s);
   ease=1-.65*sm(.25,.62,p); // up close the same movement would be too much
   const near=d=>d-go>.05?d/(d-go):null;
   const g=sm(0,1,cl((1-1/s)/(1-1/S))),q0=mix(W/2,C[0],m),q1=H/2+.12*(H-sh);
@@ -315,8 +317,32 @@ if(gl){
   const u=PP.u;gl.useProgram(PP.p);gl.uniform1i(u.T,0);gl.uniform4f(u.R,0,0,vw,vh);gl.uniform2f(u.V,vw,vh);gl.uniform1f(u.vig,.45*sm(0,.28,p));gl.uniform1f(u.white,veil);gl.uniform4fv(u.G,pools);gl.uniform1f(u.dpr,dpr);gl.uniform1i(u.P,1);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,LY.canvas.t);gl.activeTexture(gl.TEXTURE0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
  }
  // the scroll carries you up to the finished picture and no further. From there the passage to the paper plays by itself
- const END=.81,where=()=>{const w=$('walk');return Math.min(END,cl(-w.getBoundingClientRect().top/(w.offsetHeight*500/585)))};
- let tl=0,goal=0,veil=0,rested=false;const PASS=3.4;
+ const END=.81,PH=self.roll,where=()=>{if(PH)return fall.at();const w=$('walk');return Math.min(END,cl(-w.getBoundingClientRect().top/(w.offsetHeight*500/585)))};
+ /* Phones: the painting attracts. All lengths here are screens of scrolling, all places are 0 to 1 along the walk.
+    The same swipe carries further the closer one is, and once the finger lets go the painting goes on pulling: hardly at all from
+    across the room, strongest just before the frame, then a soft landing. A swipe back or a tap lets go of it, and a finger that
+    rests on the glass always holds the room still. The phone keeps its own scrolling. What the pull adds (lead) is counted apart
+    and handed to the scroll position when the phone is not moving, so the two never fight over it */
+ const fall=PH&&(()=>{const D=2.6,A=.62,FROM=.1,PULL=.75,FAR=.13,LAND=.8,DRAG=1.7;
+  let y=0,Y=0,V=0,vn=0,on=false,held=false,dir=0,quiet=0,wait=0,gave=null,H=1,lead=0;
+  const read=()=>PH.scrollTop/H,at=()=>{const u=cl(Y/D);return END*(A*u+(1-A)*u*u)},slope=()=>END*(A+2*(1-A)*cl(Y/D))/D,
+   field=p=>{const x=cl((p-FROM)/(END-FROM));return PULL*(FAR*sm(0,.15,x)+x*x)*(1-LAND*sm(.6,.8,p))},
+   give=()=>{lead=Math.max(0,Y-y);if(lead*H<1)return;const from=y;PH.scrollTop=Math.round(Y*H);y=read();gave={from,to:y,t:performance.now()};lead=Math.max(0,Y-y)};
+  if(!calm){addEventListener('touchstart',()=>{if(held)return;held=true;on=false;dir=0;V=0;y=read();give()},{passive:true});
+   for(const e of['touchend','touchcancel'])addEventListener(e,v=>{if(v.touches.length)return;held=false;on=dir>0&&!self.inSim},{passive:true})}
+  return{at,step(dt){H=$('stage').clientHeight||1;let n=read(),d=n-y;const t=performance.now();
+   // some phones take a position back while their own glide is still running. Then it is ours to carry again
+   if(gave){if(t-gave.t>400)gave=null;else if(gave.to-gave.from>.01&&-d>(gave.to-gave.from)*.6&&Math.abs(n-gave.from)<(gave.to-gave.from)*.4){lead+=gave.to-gave.from;y=n;d=0;gave=null}}
+   if(calm||self.inSim){Y=y=n;lead=0;return}
+   quiet=Math.abs(d)*H<.5?quiet+dt:0;vn+=(d/dt-vn)*(1-Math.exp(-dt/.05));
+   if(Math.abs(d)*H>.5)dir=Math.sign(d);
+   if(d<0){lead*=y>0?Math.max(0,n/y):0;V=0;if(d*H<-.5)on=false}else if(d*H>.5&&!held)on=true;
+   y=n;
+   if(on&&!held){const p=at();V=Math.max(vn,V+(field(p)/slope()-V)*(1-Math.exp(-dt*DRAG)));Y=Math.min(Math.max(n,D),Math.max(n,Y+V*dt));lead=Y-n;
+    if(p>.3)self.film?.();
+    if(Y>=D){wait+=dt;if(n>=D){on=false;V=0;lead=0}else if(quiet>.12||wait>.35)give()}else{wait=0;if(V<.004&&quiet>.2)give()}}
+   else{Y=n+lead;V=Math.max(0,vn)}}}})();
+ let tl=0,goal=0,veil=0,rested=false,vel=0,lean=0,there=0;const PASS=3.4;
  let last=0,force=null;
  // the names stand in the room: every line has its own distance and the camera travels past it
  const LN=[...document.querySelectorAll('#title h1 span'),document.querySelector('#title p'),...document.querySelectorAll('#title .more')].map((e,i)=>({e,d:[1.34,1.3,1.26,1.12,1.12,1.12,1.12,1.12][i],dx:0,dy:0,s:1,on:i<4}));
@@ -416,11 +442,15 @@ if(gl){
  // upright and untouched: show how to go on
  let shown=false;const hint=(now,to)=>{const on=innerWidth<innerHeight&&to<.003&&now-start>3000;if(on!==shown){shown=on;$('up').classList.toggle('on',on)}};
  function tick(now){requestAnimationFrame(tick);if(force||!$('stage').clientWidth)return; // nothing to draw while the device is hidden
-  if(!start)start=now;const dt=Math.min(.05,(now-last)/1000);last=now;const to=where();
-  pos=calm||!(pos>=0)?to:pos+(to-pos)*(1-Math.exp(-dt*5));sway(dt);
-  if(pos>END-.004)goal=1;else if(pos<END-.022)goal=0;tl=calm?goal:cl(tl+(goal>tl?dt/PASS:goal<tl?-dt*1.7/PASS:0));self.passage=tl;veil=sm(0,.4,tl);
+  if(!start)start=now;const dt=Math.min(.05,(now-last)/1000);last=now;if(PH)fall.step(dt);const to=where();sway(dt);
+  if(PH&&!calm&&pos>=0){// a spring without bounce: the camera has weight, so no speed ever changes at once. Arrived, it keeps leaning in while the picture is finished
+   there=to>END-.004?there+dt:0;if(there)lean=cl(lean+dt/2.3);else if(tl<.5)lean=cl(lean-dt);
+   const T=to+(1-END)*(1-(1-lean)**2),e=Math.exp(-12*dt),x=pos-T,j=(vel+12*x)*dt;vel=cl((vel-12*j)*e,-.7,.7);pos=cl(Math.min(Math.max(T+(x+j)*e,pos-.7*dt),pos+.7*dt));
+   if(there>.6&&pos>END-.02)goal=1;else if(to<END-.022)goal=0}
+  else{pos=calm||!(pos>=0)?to:pos+(to-pos)*(1-Math.exp(-dt*5));if(pos>END-.004)goal=1;else if(pos<END-.022)goal=0}
+  tl=calm?goal:cl(tl+(goal>tl?dt/PASS:goal<tl?-dt*1.7/PASS:0));self.passage=tl;veil=sm(0,.4,tl);
   // once the paper lies over everything the painting can rest
-  if(tl>=1&&rested)return;rested=tl>=1;const at=pos+(1-END)*sm(0,.5,tl);hint(now,to);
+  if(tl>=1&&rested)return;rested=tl>=1;const at=PH&&!calm?pos:pos+(1-END)*sm(0,.5,tl);hint(now,to);
   const i=1;if($('walk').getBoundingClientRect().bottom<0)return;if(dt>.045&&now-start>2500){if(++slow>60&&cap>1.6){cap=Math.max(1.6,Math.min(cap,devicePixelRatio||1)-.4);slow=0}}else slow=Math.max(0,slow-.5);if(!calm&&PACE!=='still')flicker(now);else st.fill(0);draw(at,0,i);text(at)}
  self.heroSeek=(p,i=1,t=2)=>{force=1;draw(p,t,i);text(p)};
  if(!calm)addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=1-e.clientX/innerWidth*2;my=1-e.clientY/innerHeight*2;hand2=[e.clientX,e.clientY]}});document.documentElement.addEventListener('pointerleave',()=>{mx=my=0;hand2=null});
