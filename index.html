@@ -16,7 +16,7 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;margin:0
    stands still and the site scrolls inside this box. The one pixel too much keeps Chrome from treating the box as the page */
 @media(pointer:coarse){html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 #rollbox{position:fixed;left:0;right:0;top:0;bottom:-1px;overflow:hidden scroll;overscroll-behavior:none;scrollbar-width:none;-webkit-tap-highlight-color:transparent}#rollbox::-webkit-scrollbar{display:none}
-#walk{height:calc(var(--H)*4.4)!important}}
+#walk{height:calc(var(--H)*4.7)!important}}
 </style></head><body><div id="rollbox"><script>
 // phones: one height for the whole visit. Only turning the phone sets a new one at once; anything else waits until the finger rests
 if(matchMedia('(pointer:coarse)').matches){const r=self.roll=document.getElementById("rollbox"),d=document.documentElement,m=document.querySelector('meta[name=theme-color]');
@@ -48,8 +48,7 @@ if(matchMedia('(pointer:coarse)').matches){const r=self.roll=document.getElement
 /* the countdown: a vine drawn by hand in one white line. What has passed is drawn firmly, the rest only lightly */
 #wick{position:absolute;height:44px;transform-origin:50% 50%}#wick svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #wick span{position:absolute;top:45px;font:500 15px/1.2 "Cormorant Garamond",Georgia,serif;color:#fff;text-shadow:0 0 .6em #0009;white-space:nowrap;display:none}/* a phone has neither the count nor the vine */@media(max-aspect-ratio:1/1){#title #count,#title #wick{display:none!important}}
-#title::before{content:"";position:absolute;left:0;right:0;bottom:0;height:178px;background:linear-gradient(#0c0a0800,#0c0a08d0);display:none}
-@media(max-aspect-ratio:1/1){#title.full::before{display:block;opacity:var(--foot,1)}#title.full h1{font-size:min(9.9vw,9vh);letter-spacing:.02em}#title.full h1 span{padding-left:.02em}#title.full p{font-size:max(16px,4.3vw)}#title.full #where{font-size:max(15px,4.05vw);letter-spacing:0}#title.full #cue{display:none}}
+@media(max-aspect-ratio:1/1){#title.full h1{font-size:min(9.9vw,9vh);letter-spacing:.02em}#title.full h1 span{padding-left:.02em}#title.full p{font-size:max(16px,4.3vw)}#title.full #where{font-size:max(15px,4.05vw);letter-spacing:0}#title.full #cue{display:none}}
 #tb{position:absolute;inset:0;z-index:3;pointer-events:none;--u:1}#tb[hidden]{display:none}#tb.away{visibility:hidden}
 #tb .bx{position:absolute;left:0;top:0;pointer-events:auto;touch-action:none;cursor:move;border:calc(1.5px*var(--u)) dashed #ffe2a6a0;outline:none;user-select:none;-webkit-user-select:none}#tb .bx:hover,#tb .bx.on{border:calc(2px*var(--u)) solid #ffd88a;box-shadow:0 0 0 calc(1px*var(--u)) #0008}
 #tb .gp{position:absolute;left:0;top:0;display:none;pointer-events:none;border:calc(1.5px*var(--u)) solid #5fe3ff}#tb.many .gp{display:block}#tb .gp s{pointer-events:auto;border-color:#127d96}#tb.many .bx s{display:none!important}#tb s{position:absolute;width:calc(13px*var(--u));height:calc(13px*var(--u));background:#fff;border:calc(2px*var(--u)) solid #a8702a;display:none}#tb .on s,#tb .bx:hover s,#tb .gp s{display:block}#tb s::after{content:"";position:absolute;inset:calc(-9px*var(--u))}
@@ -58,8 +57,8 @@ if(matchMedia('(pointer:coarse)').matches){const r=self.roll=document.getElement
 #tb i b{position:absolute;top:calc(8px*var(--u));left:calc(8px*var(--u));white-space:nowrap;font:600 calc(13px*var(--u))/1.6 Vazirmatn,Tahoma,sans-serif;background:#0b3b46;color:#dff9ff;padding:0 calc(8px*var(--u));border-radius:calc(5px*var(--u))}
 /* a phone only: how to go on. Two sprigs from the same garland as on the wide screens hold the words; they grow in from the lower edge
    and their gold rises from the stem to the bud, the way the finger goes */
-#up{position:absolute;left:0;right:0;bottom:0;--v:clamp(56px,var(--H)*.105,112px);justify-content:center;align-items:flex-end;gap:clamp(8px,3.4vw,26px);text-align:center;color:#fff;font:italic 500 clamp(20px,5.500vw,30px)/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.02em;text-shadow:0 0 .6em #000b;opacity:0;pointer-events:none;display:none;transition:opacity .6s}
-#up i{display:block;position:relative;height:calc(var(--v) + 16px);aspect-ratio:108/280;margin-bottom:-16px;flex:none;will-change:transform}#up i:last-child{scale:-1 1}#up span{padding-bottom:clamp(20px,var(--H)*.036,38px);white-space:nowrap}#up i::before,#up i::after{content:"";position:absolute;inset:0;background:url(hint-sprig.webp) 50%/contain no-repeat}#up i::before{opacity:.34}
+#up{position:absolute;left:0;right:0;bottom:0;--v:clamp(56px,var(--H)*.105,112px);justify-content:center;align-items:flex-end;gap:clamp(8px,3.4vw,26px);text-align:center;color:#fff;font:italic 500 clamp(20px,5.500vw,30px)/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.02em;text-shadow:0 0 .12em #0d0a05b0,0 0 .5em #0d0a05c0,0 0 1.1em #0d0a0590;opacity:0;pointer-events:none;display:none;transition:opacity .6s}
+#up i{filter:drop-shadow(0 0 1.5px #0d0a05b0) drop-shadow(0 0 7px #0d0a0580);display:block;position:relative;height:calc(var(--v) + 16px);aspect-ratio:108/280;margin-bottom:-16px;flex:none;will-change:transform}#up i:last-child{scale:-1 1}#up span{padding-bottom:clamp(20px,var(--H)*.036,38px);white-space:nowrap}#up i::before,#up i::after{content:"";position:absolute;inset:0;background:url(hint-sprig.webp) 50%/contain no-repeat}#up i::before{opacity:.34}
 #up i::after{-webkit-mask:linear-gradient(#0000,#000 28%,#000 48%,#0000 80%) 0 0/100% 260% no-repeat;mask:linear-gradient(#0000,#000 28%,#000 48%,#0000 80%) 0 0/100% 260% no-repeat;-webkit-mask-position:0 -8%;mask-position:0 -8%}
 #up.on i{animation:lift 5.600s cubic-bezier(.3,.1,.3,1) infinite}#up.on i::after{animation:rise 5.600s cubic-bezier(.45,.05,.45,.95) infinite}
 @keyframes rise{0%{-webkit-mask-position:0 -8%;mask-position:0 -8%}88%,100%{-webkit-mask-position:0 112%;mask-position:0 112%}}@keyframes lift{0%{transform:translateY(20px);opacity:0}24%{opacity:1}72%{transform:translateY(0);opacity:1}94%,100%{transform:translateY(-5px);opacity:0}}
@@ -318,30 +317,32 @@ if(gl){
  }
  // the scroll carries you up to the finished picture and no further. From there the passage to the paper plays by itself
  const END=.81,PH=self.roll,where=()=>{if(PH)return fall.at();const w=$('walk');return Math.min(END,cl(-w.getBoundingClientRect().top/(w.offsetHeight*500/585)))};
- /* Phones: the painting attracts. All lengths here are screens of scrolling, all places are 0 to 1 along the walk.
-    The same swipe carries further the closer one is, and once the finger lets go the painting goes on pulling: hardly at all from
-    across the room, strongest just before the frame, then a soft landing. A swipe back or a tap lets go of it, and a finger that
-    rests on the glass always holds the room still. The phone keeps its own scrolling. What the pull adds (lead) is counted apart
-    and handed to the scroll position when the phone is not moving, so the two never fight over it */
- const fall=PH&&(()=>{const D=2.6,A=.62,FROM=.1,PULL=.75,FAR=.13,LAND=.8,DRAG=1.7;
-  let y=0,Y=0,V=0,vn=0,on=false,held=false,dir=0,quiet=0,wait=0,gave=null,H=1,lead=0;
-  const read=()=>PH.scrollTop/H,at=()=>{const u=cl(Y/D);return END*(A*u+(1-A)*u*u)},slope=()=>END*(A+2*(1-A)*cl(Y/D))/D,
-   field=p=>{const x=cl((p-FROM)/(END-FROM));return PULL*(FAR*sm(0,.15,x)+x*x)*(1-LAND*sm(.6,.8,p))},
-   give=()=>{lead=Math.max(0,Y-y);if(lead*H<1)return;const from=y;PH.scrollTop=Math.round(Y*H);y=read();gave={from,to:y,t:performance.now()};lead=Math.max(0,Y-y)};
-  if(!calm){addEventListener('touchstart',()=>{if(held)return;held=true;on=false;dir=0;V=0;y=read();give()},{passive:true});
-   for(const e of['touchend','touchcancel'])addEventListener(e,v=>{if(v.touches.length)return;held=false;on=dir>0&&!self.inSim},{passive:true})}
-  return{at,step(dt){H=$('stage').clientHeight||1;let n=read(),d=n-y;const t=performance.now();
+ /* Phones: first the walk is the guest's, then the painting's. All lengths here are screens of scrolling, all places are 0 to 1 along the walk.
+    As long as the joined hands are in sight (up to HANDS) the finger alone decides: nothing moves by itself, and a swipe glides less
+    the closer one comes, so one stops behind the couple. Past them the painting attracts, gently at first, strongest just before the
+    frame, then a soft landing. A swipe back or a tap lets go of it, and a finger resting on the glass always holds the room still.
+    The phone keeps its own scrolling. What is added or held back (lead) is counted apart and handed to the scroll position when the
+    phone is not moving, so the two never fight over it */
+ const fall=PH&&(()=>{const D=2.9,HANDS=.18,RATE=.16,Y1=HANDS/RATE,L=D-Y1,B=(END-HANDS-RATE*L)/(L*L),PULL=.75,FAR=.2,LAND=.8,DRAG=1.7;
+  let y=-1,Y=0,V=0,vn=0,on=false,held=false,dir=0,quiet=0,wait=0,gave=null,H=1,lead=0,b=1,near=false,let0=0;
+  const read=()=>PH.scrollTop/H,at=()=>{const v=Math.min(Y,D)-Y1;return v<0?Math.max(0,HANDS+RATE*v):Math.min(END,HANDS+RATE*v+B*v*v)},slope=()=>RATE+2*B*Math.max(0,Math.min(Y,D)-Y1),
+   field=p=>{const x=cl((p-HANDS)/(END-HANDS));return PULL*(FAR*sm(0,.12,x)+x*x)*(1-LAND*sm(.6,.8,p))},
+   give=()=>{lead=Y-y;if(Math.abs(lead*H)<1)return;const from=y;PH.scrollTop=Math.round(Y*H);y=read();gave={from,by:y-from,t:performance.now()};lead=Y-y};
+  if(!calm){addEventListener('touchstart',()=>{if(held||y<0)return;held=true;on=false;dir=0;V=0;near=at()<.055;y=read();if(Y<D||y<D)give()},{passive:true});
+   for(const e of['touchend','touchcancel'])addEventListener(e,v=>{if(v.touches.length)return;held=false;on=dir>0&&!self.inSim;let0=performance.now();b=1;V=Math.max(0,vn)},{passive:true})}
+  return{at,step(dt){H=$('stage').clientHeight||1;const n=read(),t=performance.now();if(y<0)y=Y=n;let d=n-y;
    // some phones take a position back while their own glide is still running. Then it is ours to carry again
-   if(gave){if(t-gave.t>400)gave=null;else if(gave.to-gave.from>.01&&-d>(gave.to-gave.from)*.6&&Math.abs(n-gave.from)<(gave.to-gave.from)*.4){lead+=gave.to-gave.from;y=n;d=0;gave=null}}
+   if(gave){if(t-gave.t>400)gave=null;else if(Math.abs(gave.by)>.01&&-d/gave.by>.6&&Math.abs(n-gave.from)<Math.abs(gave.by)*.4){lead+=gave.by;y=n;d=0;gave=null}}
    if(calm||self.inSim){Y=y=n;lead=0;return}
-   quiet=Math.abs(d)*H<.5?quiet+dt:0;vn+=(d/dt-vn)*(1-Math.exp(-dt/.05));
-   if(Math.abs(d)*H>.5)dir=Math.sign(d);
-   if(d<0){lead*=y>0?Math.max(0,n/y):0;V=0;if(d*H<-.5)on=false}else if(d*H>.5&&!held)on=true;
-   y=n;
-   if(on&&!held){const p=at();V=Math.max(vn,V+(field(p)/slope()-V)*(1-Math.exp(-dt*DRAG)));Y=Math.min(Math.max(n,D),Math.max(n,Y+V*dt));lead=Y-n;
-    if(p>.3)self.film?.();
-    if(Y>=D){wait+=dt;if(n>=D){on=false;V=0;lead=0}else if(quiet>.12||wait>.35)give()}else{wait=0;if(V<.004&&quiet>.2)give()}}
-   else{Y=n+lead;V=Math.max(0,vn)}}}})();
+   quiet=Math.abs(d)*H<.5?quiet+dt:0;vn+=(d/dt-vn)*(1-Math.exp(-dt/.05));if(Math.abs(d)*H>.5)dir=Math.sign(d);
+   if(d<0){lead*=y>0?Math.max(0,n/y):0;V=0;if(d*H<-.5)on=false}else if(!held&&d*H>.5&&t-let0<250)on=true;
+   y=n;const p=at();
+   if(!on||held||n>=D&&Y>=D){if(Y>=D&&n>=D){lead=0;on=false}Y=n+lead;wait=0;if(!held&&lead&&quiet>.25)give();return}
+   if(p<HANDS){// the first swipe from across the room comes to rest behind the couple, unless it was a strong one. The next one passes them
+    b=near?1-.8*sm(.03,.15,p):1;Y+=Math.max(0,d)*b;lead=Y-n;V=Math.max(0,vn)*b;if(quiet>.25){give();on=false}return}
+   V=Math.max(vn*b,V+(field(p)/slope()-V)*(1-Math.exp(-dt*DRAG)));Y=Math.min(D,Y+V*dt);lead=Y-n;
+   if(p>.3)self.film?.();
+   if(Y>=D){wait+=dt;if(n<D&&(quiet>.12||wait>.35))give()}else wait=0}}})();
  let tl=0,goal=0,veil=0,rested=false,vel=0,lean=0,there=0;const PASS=3.4;
  let last=0,force=null;
  // the names stand in the room: every line has its own distance and the camera travels past it
@@ -416,7 +417,6 @@ if(gl){
  const breathe=()=>{if(gold!==2)return ember=0;if(calm)return ember=.78;const n=performance.now();if(n-emberBeat>125){emberBeat=n;emberTo=.76+.13*Math.sin(n/1500)+.05*Math.sin(n/610)+(Math.random()-.5)*.09}ember+=(emberTo-ember)*.16;return ember};const gilt=l=>gold&&full&&LN.indexOf(l)<3&&l.on&&!l.gone;
  const behind=l=>l.on&&!l.gone&&l.e.id!=='wick'&&l.d>D.couple;
  function text(p){if(p>.002||self.arranging)$('title').style.transition='none';
-  $('title').style.setProperty('--foot',1-sm(.02,.09,p));
   if(full&&vineAt){gild();glow()}shimmer();
   for(const l of LN){if(!l.on){l.v=null;continue}
    // a text dragged right off the first screen is meant to be gone
