@@ -14,12 +14,12 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;margin:0
 :root{--H:100vh;--H:100svh}
 /* On a phone the browser slides its address bar in and out while the PAGE scrolls, and everything jumps with it. So there the page
    stands still and the site scrolls inside this box. The one pixel too much keeps Chrome from treating the box as the page */
-@media(pointer:coarse){html,body{height:100%;overflow:hidden;overscroll-behavior:none}
-#rollbox{position:fixed;left:0;right:0;top:0;bottom:-1px;overflow:hidden scroll;overscroll-behavior:none;scrollbar-width:none;-webkit-tap-highlight-color:transparent}#rollbox::-webkit-scrollbar{display:none}
-#walk{height:calc(var(--H)*4.7)!important}}
+html.phone,.phone body{height:100%;overflow:hidden;overscroll-behavior:none}
+.phone #rollbox{position:fixed;left:0;right:0;top:0;bottom:-1px;overflow:hidden scroll;overscroll-behavior:none;scrollbar-width:none;-webkit-tap-highlight-color:transparent}.phone #rollbox::-webkit-scrollbar{display:none}
+.phone #walk{height:calc(var(--H)*3.73)!important}
 </style></head><body><div id="rollbox"><script>
 // phones: one height for the whole visit. Only turning the phone sets a new one at once; anything else waits until the finger rests
-if(matchMedia('(pointer:coarse)').matches){const r=self.roll=document.getElementById("rollbox"),d=document.documentElement,m=document.querySelector('meta[name=theme-color]');
+if(matchMedia('(pointer:coarse)').matches||self.name==='phone'&&parent!==self){document.documentElement.classList.add('phone');const r=self.roll=document.getElementById("rollbox"),d=document.documentElement,m=document.querySelector('meta[name=theme-color]');
  let w=0,h=0,t=0,held=false;const set=()=>{const H=r.clientHeight-1;if(!H||w===innerWidth&&h===H)return;const p=h?r.scrollTop/h:0;w=innerWidth;h=H;d.style.setProperty('--H',H+'px');if(p)r.scrollTop=p*H},
   soon=()=>{clearTimeout(t);t=setTimeout(()=>held?soon():set(),600)};
  self.tone=paper=>{const c=paper?'#f8e2ce':'#0c0f0c';if(m.content!==c){m.content=c;d.style.backgroundColor=document.body.style.backgroundColor=c}};
@@ -113,7 +113,7 @@ if(matchMedia('(pointer:coarse)').matches){const r=self.roll=document.getElement
 @media(prefers-reduced-motion:reduce){#seal i::before,#seal i::after,#snd,#snd .w{animation:none!important}}
 #tea.ready #letter{pointer-events:auto}#seal:focus{outline:none}#tea.tab:not(.open) #seal:focus-visible::after{opacity:1;box-shadow:0 0 0 2px #fff6ec,0 0 0 4px var(--blue)}
 #foot{position:relative;pointer-events:auto;background:#f8e2ce url(tea-paper.webp) 0 0/1440px 533px;padding:0 8.5vw max(30px,4.5vh);font:500 clamp(16px,1.05vw,21px)/1.5 "Cormorant Garamond",Georgia,serif;color:#3d4a68}
-@media(pointer:coarse){#paper{margin-top:calc(var(--H)*-1.8)}#shower .in{height:calc(var(--H)*1.8)}}
+.phone #paper{margin-top:calc(var(--H)*-1.8)}.phone #shower .in{height:calc(var(--H)*1.8)}
 #foot div{opacity:0;transition:opacity 1.4s .3s}#foot.in div{opacity:1}#foot div{border-top:1px solid #34497a40;padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40px}#foot p{margin:0}#foot b{display:block;font-weight:600;color:var(--blue)}
 #foot a{color:inherit;text-decoration:none;white-space:nowrap}#foot a:hover{text-decoration:underline;text-underline-offset:3px}#foot a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 #foot br{display:none}#foot i,#foot em{font-style:normal}
@@ -323,23 +323,31 @@ if(gl){
     frame, then a soft landing. A swipe back or a tap lets go of it, and a finger resting on the glass always holds the room still.
     The phone keeps its own scrolling. What is added or held back (lead) is counted apart and handed to the scroll position when the
     phone is not moving, so the two never fight over it */
- const fall=PH&&(()=>{const D=2.9,HANDS=.18,RATE=.16,Y1=HANDS/RATE,L=D-Y1,B=(END-HANDS-RATE*L)/(L*L),PULL=.75,FAR=.2,LAND=.8,DRAG=1.7;
+ const fall=PH&&(()=>{const D=1.93,HANDS=.18,RATE=.34,Y1=HANDS/RATE,L=D-Y1,B=(END-HANDS-RATE*L)/(L*L),PULL=.75,FAR=.2,LAND=.8,DRAG=1.7;
   let y=-1,Y=0,V=0,vn=0,on=false,held=false,dir=0,quiet=0,wait=0,gave=null,H=1,lead=0,b=1,near=false,let0=0;
   const read=()=>PH.scrollTop/H,at=()=>{const v=Math.min(Y,D)-Y1;return v<0?Math.max(0,HANDS+RATE*v):Math.min(END,HANDS+RATE*v+B*v*v)},slope=()=>RATE+2*B*Math.max(0,Math.min(Y,D)-Y1),
    field=p=>{const x=cl((p-HANDS)/(END-HANDS));return PULL*(FAR*sm(0,.12,x)+x*x)*(1-LAND*sm(.6,.8,p))},
    give=()=>{lead=Y-y;if(Math.abs(lead*H)<1)return;const from=y;PH.scrollTop=Math.round(Y*H);y=read();gave={from,by:y-from,t:performance.now()};lead=Y-y};
-  if(!calm){addEventListener('touchstart',()=>{if(held||y<0)return;held=true;on=false;dir=0;V=0;near=at()<.055;y=read();if(Y<D||y<D)give()},{passive:true});
-   for(const e of['touchend','touchcancel'])addEventListener(e,v=>{if(v.touches.length)return;held=false;on=dir>0&&!self.inSim;let0=performance.now();b=1;V=Math.max(0,vn)},{passive:true})}
+  if(!calm){addEventListener('touchstart',()=>{if(held||y<0)return;held=true;on=false;dir=0;V=0;near=at()<.07;y=read();if(Y<D||y<D)give()},{passive:true});
+   for(const e of['touchend','touchcancel'])addEventListener(e,v=>{if(v.touches.length)return;held=false;on=dir>0;let0=performance.now();b=1;V=Math.max(0,vn)},{passive:true})}
+  // the simulator: a touch pad or a wheel takes the place of the finger there, and the other two devices walk along
+  if(self.name==='phone'&&!calm){let last=0,was=0,rest=0;PH.addEventListener('wheel',e=>{e.preventDefault();if(self.halted)return;const t=performance.now(),q=e.deltaY*(e.deltaMode?16:1),notch=Math.abs(q)>=100&&q%20===0;
+    if(q>0&&(t-last>160||q>was*1.7+12)){near=at()<.07;b=1;on=true;let0=t}was=was&&t-last<160?was*.6+Math.abs(q)*.4:Math.abs(q);last=t;
+    rest+=q*(notch?.7:.35);const w=Math.trunc(rest);rest-=w;PH.scrollTop+=w},{passive:false});PH.addEventListener('pointerdown',()=>{on=false})}
+  // one scale for all devices: 0 to 1 along the laptop's scroll
+  self.along=()=>Y<D?at()/.97:.835+(Y-D)/.8*.165;
+  self.goAlong=f=>{const p=.97*f;Y=f>=.835?D+(f-.835)/.165*.8:p<HANDS?p/RATE:Y1+(Math.sqrt(RATE*RATE+4*B*(p-HANDS))-RATE)/(2*B);H=$('stage').clientHeight||1;PH.scrollTop=Math.round(Y*H);y=read();lead=0;on=false;gave=null;V=0};
   return{at,step(dt){H=$('stage').clientHeight||1;const n=read(),t=performance.now();if(y<0)y=Y=n;let d=n-y;
    // some phones take a position back while their own glide is still running. Then it is ours to carry again
    if(gave){if(t-gave.t>400)gave=null;else if(Math.abs(gave.by)>.01&&-d/gave.by>.6&&Math.abs(n-gave.from)<Math.abs(gave.by)*.4){lead+=gave.by;y=n;d=0;gave=null}}
-   if(calm||self.inSim){Y=y=n;lead=0;return}
+   if(calm){Y=y=n;lead=0;return}
    quiet=Math.abs(d)*H<.5?quiet+dt:0;vn+=(d/dt-vn)*(1-Math.exp(-dt/.05));if(Math.abs(d)*H>.5)dir=Math.sign(d);
    if(d<0){lead*=y>0?Math.max(0,n/y):0;V=0;if(d*H<-.5)on=false}else if(!held&&d*H>.5&&t-let0<250)on=true;
    y=n;const p=at();
    if(!on||held||n>=D&&Y>=D){if(Y>=D&&n>=D){lead=0;on=false}Y=n+lead;wait=0;if(!held&&lead&&quiet>.25)give();return}
+   if(self.inSim)self.tellWalk?.();
    if(p<HANDS){// the first swipe from across the room comes to rest behind the couple, unless it was a strong one. The next one passes them
-    b=near?1-.8*sm(.03,.15,p):1;Y+=Math.max(0,d)*b;lead=Y-n;V=Math.max(0,vn)*b;if(quiet>.25){give();on=false}return}
+    b=near?1-.9*sm(.07,.165,p):1;Y+=Math.max(0,d)*b;lead=Y-n;V=Math.max(0,vn)*b;if(quiet>.25){give();on=false}return}
    V=Math.max(vn*b,V+(field(p)/slope()-V)*(1-Math.exp(-dt*DRAG)));Y=Math.min(D,Y+V*dt);lead=Y-n;
    if(p>.3)self.film?.();
    if(Y>=D){wait+=dt;if(n<D&&(quiet>.12||wait>.35))give()}else wait=0}}})();
@@ -460,11 +468,11 @@ if(gl){
 </script><script>
 {
 const root=self.roll||document.scrollingElement,max=()=>root.scrollHeight-innerHeight,walk=document.getElementById('walk');let told=0,locked=false;
-const at=()=>{const a=walk.offsetHeight-innerHeight;const y=root.scrollTop;return y<=a?y/a:1+(y-a)/Math.max(1,max()-a)};
-(self.roll||self).addEventListener('scroll',()=>{if(!locked&&performance.now()-told>250)parent.postMessage({walk:at()},'*')},{passive:true});
+const at=()=>{const a=walk.offsetHeight-innerHeight;const y=root.scrollTop;if(self.along&&y<=a)return along();return y<=a?y/a:1+(y-a)/Math.max(1,max()-a)};
+self.tellWalk=()=>{if(!locked&&performance.now()-told>250)parent.postMessage({walk:at()},'*')};(self.roll||self).addEventListener('scroll',tellWalk,{passive:true});
 addEventListener('message',e=>{if(e.source!==parent||!e.data)return;const m=e.data;if(m.vine)self.setVine?.(m.vine);if('hero'in m)self.simMode?self.simMode():self.inSim=1;if('shy'in m)self.setShy?.(m.shy);if('gold'in m)self.setGold?.(m.gold);
-  if(typeof m.go==='number'){told=performance.now();const a=walk.offsetHeight-innerHeight,p=m.go;root.scrollTo(0,p<=1?p*a:a+(p-1)*(max()-a))}
-  if('lock'in m){locked=m.lock;root.style.overflow=locked?'hidden':'';if(locked)root.scrollTo(0,0)}
+  if(typeof m.go==='number'){told=performance.now();const a=walk.offsetHeight-innerHeight,p=m.go;if(self.goAlong&&p<=1)goAlong(p);else root.scrollTo(0,p<=1?p*a:a+(p-1)*(max()-a))}
+  if('lock'in m){locked=self.halted=m.lock;root.style.overflow=locked?'hidden':'';if(locked)root.scrollTo(0,0)}
   if('hero'in m)self.setHero?.(m.hero);
   if(m.layout)self.scene?.LN.forEach((l,i)=>{if(m.layout[i])[l.dx,l.dy,l.s,l.d]=m.layout[i]});
   if('edit'in m){if(m.edit&&!self.arranging)root.scrollTo(0,0);self.arranging=m.edit;box.hidden=!m.edit}
