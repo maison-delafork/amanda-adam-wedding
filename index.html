@@ -272,7 +272,7 @@ if(gl){
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,im instanceof Image);l.t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,l.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);
   const w=l===LY.canvas?gl.REPEAT:gl.CLAMP_TO_EDGE;gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,w);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,w);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
   $('load').style.width=(++got/Object.keys(LY).length*100)+'%'};
- let ease=1,cam=null,cap=PHONE?2.5:2,slow=0,got=0,vw=0,vh=0,dpr=1,fb,ft,start=0,pos=0,mx=0,my=0,tx=0,ty=0;
+ let ease=1,cam=null,FULL=PHONE?2.5:2,cap=FULL,run=FULL,slow=0,idle=0,seenAt=0,moved=0,got=0,vw=0,vh=0,dpr=1,fb,ft,start=0,pos=0,mx=0,my=0,tx=0,ty=0;
  const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k;
  const size=()=>{const s=$('stage');dpr=Math.min(devicePixelRatio||1,cap);const w=Math.round(s.clientWidth*dpr),h=Math.round(s.clientHeight*dpr);if(w===vw&&h===vh)return;vw=cv.width=w;vh=cv.height=h;
   if(ft)gl.deleteTexture(ft);ft=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,ft);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
@@ -433,13 +433,14 @@ if(gl){
   const h=sm(.92,.98,p);$('hello').style.opacity=h;$('hello').style.transform=`scale(${.94+.06*h})`;self.onFrame&&onFrame(p)}
  // a text further away than the couple is painted into the scene, so they stand in front of it
  const up=(o,c)=>{o.t=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,o.t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);for(const w of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)};
- const inScene=l=>{const v=place(l);if(!v)return;if(!l.tx||l.txd!==dpr||gilt(l)&&l.txb!==l.d>D.couple){l.txb=l.d>D.couple;const au=gilt(l);const s=getComputedStyle(l.e),fs=parseFloat(s.fontSize),q=Math.min(3*dpr,3800/(l.w+fs)),c=document.createElement('canvas');l.pw=l.w+fs;l.ph=l.h+fs*.8;c.width=Math.ceil(l.pw*q);c.height=Math.ceil(l.ph*q);const g=c.getContext('2d');g.scale(q,q);
+ const WD=()=>Math.min(devicePixelRatio||1,FULL);
+ const inScene=l=>{const v=place(l);if(!v)return;if(!l.tx||l.txd!==WD()||gilt(l)&&l.txb!==l.d>D.couple){l.txb=l.d>D.couple;const au=gilt(l);const s=getComputedStyle(l.e),fs=parseFloat(s.fontSize),q=Math.min(3*WD(),3800/(l.w+fs)),c=document.createElement('canvas');l.pw=l.w+fs;l.ph=l.h+fs*.8;c.width=Math.ceil(l.pw*q);c.height=Math.ceil(l.ph*q);const g=c.getContext('2d');g.scale(q,q);
     g.font=`${s.fontWeight} ${fs}px ${s.fontFamily}`;if('letterSpacing'in g){g.wordSpacing=s.wordSpacing;g.letterSpacing=s.letterSpacing}g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle=s.color;g.shadowColor='#0006';g.shadowBlur=fs*.35*q;const t=s.textTransform==='uppercase'?l.e.textContent.toUpperCase():l.e.textContent,m=g.measureText(t),a=m.fontBoundingBoxAscent,b=m.fontBoundingBoxDescent;const X=l.pw/2+(parseFloat(s.letterSpacing)||0)/2,Y=l.ph/2+(a-b)/2;if(au){g.fillStyle='#f6d798';/* a smoky shade behind, so the gold also reads on the white dress */for(const[w,k]of l.d>D.couple?[[.3,'b0']]:[[.62,'c0'],[.3,'c8'],[.1,'d0']]){g.shadowColor='#0d0a05'+k;g.shadowBlur=fs*w*q;g.fillText(t,X,Y)}}else g.fillText(t,X,Y);
     if(au){// brush marks in the gold, no two passes the same strength
      g.shadowColor='#0000';g.globalCompositeOperation='source-atop';let z=l.pw|0;const rn=()=>(z=(z*16807+11)%2147483647)/2147483647;for(let i=0;i<l.pw*l.ph/(fs*fs)*150;i++){g.globalAlpha=.04+rn()*.1;g.fillStyle=['#fff0c4','#b98238','#d9a659','#8f6229'][rn()*4|0];g.beginPath();g.ellipse(rn()*l.pw,rn()*l.ph,fs*(.05+rn()*.2),fs*(.012+rn()*.03),(rn()-.5)*.7,0,7);g.fill()}
      const h2=document.createElement('canvas');h2.width=c.width;h2.height=c.height;const e=h2.getContext('2d');e.scale(q,q);e.font=g.font;if('letterSpacing'in e){e.wordSpacing=g.wordSpacing;e.letterSpacing=g.letterSpacing}e.textAlign='center';e.textBaseline='alphabetic';e.fillStyle='#fff3d2';e.shadowColor='#e08a34a0';for(const w of[.34,.12]){e.shadowBlur=fs*w*q;e.fillText(t,X,Y)}
      l.gl=l.gl||{};if(l.gl.t)gl.deleteTexture(l.gl.t);up(l.gl,h2)}else l.gl=null;
-    if(l.t)gl.deleteTexture(l.t);up(l,c);l.r=[0,0,l.pw,l.ph];if(l.gl)l.gl.r=l.r;l.tx=1;l.txd=dpr}
+    if(l.t)gl.deleteTexture(l.t);up(l,c);l.r=[0,0,l.pw,l.ph];if(l.gl)l.gl.r=l.r;l.tx=1;l.txd=WD()}
   const w=l.pw*v.z*dpr,h=l.ph*v.z*dpr;return{R:[v.x*dpr-w/2,v.y*dpr-h/2,w,h],al:v.a}};
  self.scene={LN,frame:()=>[cam.x0*cam.k,(cam.y0+MID[1]-C[1])*cam.k],again:()=>{pos=where()}};
  document.fonts&&Promise.all([document.fonts.load('40px Giovanna'),document.fonts.ready]).then(()=>mk='');
@@ -459,9 +460,13 @@ if(gl){
   tl=calm?goal:cl(tl+(goal>tl?dt/PASS:goal<tl?-dt*1.7/PASS:0));self.passage=tl;veil=sm(0,.4,tl);
   // once the paper lies over everything the painting can rest
   if(tl>=1&&rested)return;rested=tl>=1;const at=PH&&!calm?pos:pos+(1-END)*sm(0,.5,tl);hint(now,to);
-  const i=1;if($('walk').getBoundingClientRect().bottom<0)return;if(dt>.045&&now-start>2500){if(++slow>60&&cap>1.6){cap=Math.max(1.6,Math.min(cap,devicePixelRatio||1)-.4);slow=0}}else slow=Math.max(0,slow-.5);if(!calm&&PACE!=='still')flicker(now);else st.fill(0);draw(at,0,i);text(at)}
+  const i=1;if($('walk').getBoundingClientRect().bottom<0)return;
+  // a device that cannot keep up draws a little coarser, but only while the camera walks. The moment it stands still the picture is whole again
+  const calmNow=Math.abs(at-seenAt)<.006*dt&&!(tl>0&&tl<1)&&now-moved>700;seenAt=at;idle=calmNow?idle+dt:0;const stands=idle>.2;
+  if(dt>.045&&now-start>2500){if(++slow>40){slow=0;const d=Math.min(devicePixelRatio||1,FULL);if(!stands)run=Math.max(Math.min(1.8,d),Math.min(run,d)-.35)}}else slow=Math.max(0,slow-.5);
+  cap=stands?FULL:run;if(!calm&&PACE!=='still')flicker(now);else st.fill(0);draw(at,0,i);text(at)}
  self.heroSeek=(p,i=1,t=2)=>{force=1;draw(p,t,i);text(p)};
- if(!calm)addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=1-e.clientX/innerWidth*2;my=1-e.clientY/innerHeight*2;hand2=[e.clientX,e.clientY]}});document.documentElement.addEventListener('pointerleave',()=>{mx=my=0;hand2=null});
+ if(!calm)addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=1-e.clientX/innerWidth*2;my=1-e.clientY/innerHeight*2;hand2=[e.clientX,e.clientY];moved=performance.now()}});document.documentElement.addEventListener('pointerleave',()=>{mx=my=0;hand2=null});
  Promise.all(Object.entries(LY).map(([k,l])=>tex(l,k))).then(()=>Promise.race([document.fonts?Promise.all([document.fonts.load('40px Giovanna'),document.fonts.load('500 20px "Cormorant Garamond"')]):0,new Promise(y=>setTimeout(y,1800))]).catch(()=>{})).then(()=>{$('load').style.opacity=0;requestAnimationFrame(()=>cv.classList.add('on'));self.heroReady=1;if(!self.inSim)setHero(true);requestAnimationFrame(tick);setTimeout(()=>$('stage').classList.add('go'),350)}).catch(e=>{console.error(e);cv.remove();$('load').remove();$('hello').style.opacity=0;$('stage').classList.add('go')});
 }else{cv.remove();$('load').remove();$('stage').classList.add('go');$('up').classList.add('on');if(innerWidth<innerHeight)document.querySelector('#title p').textContent='Saturday, October 30, 2027'}
 }
