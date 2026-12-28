@@ -48,7 +48,7 @@ if(matchMedia('(pointer:coarse)').matches){const r=self.roll=document.getElement
 /* the countdown: a vine drawn by hand in one white line. What has passed is drawn firmly, the rest only lightly */
 #wick{position:absolute;height:44px;transform-origin:50% 50%}#wick svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #wick span{position:absolute;top:45px;font:500 15px/1.2 "Cormorant Garamond",Georgia,serif;color:#fff;text-shadow:0 0 .6em #0009;white-space:nowrap;display:none}/* a phone has neither the count nor the vine */@media(max-aspect-ratio:1/1){#title #count,#title #wick{display:none!important}}
-#title::before{content:"";position:absolute;left:0;right:0;bottom:0;height:130px;background:linear-gradient(#0c0a0800,#0c0a08d0);display:none}
+#title::before{content:"";position:absolute;left:0;right:0;bottom:0;height:178px;background:linear-gradient(#0c0a0800,#0c0a08d0);display:none}
 @media(max-aspect-ratio:1/1){#title.full::before{display:block;opacity:var(--foot,1)}#title.full h1{font-size:min(9.9vw,9vh);letter-spacing:.02em}#title.full h1 span{padding-left:.02em}#title.full p{font-size:max(16px,4.3vw)}#title.full #where{font-size:max(15px,4.05vw);letter-spacing:0}#title.full #cue{display:none}}
 #tb{position:absolute;inset:0;z-index:3;pointer-events:none;--u:1}#tb[hidden]{display:none}#tb.away{visibility:hidden}
 #tb .bx{position:absolute;left:0;top:0;pointer-events:auto;touch-action:none;cursor:move;border:calc(1.5px*var(--u)) dashed #ffe2a6a0;outline:none;user-select:none;-webkit-user-select:none}#tb .bx:hover,#tb .bx.on{border:calc(2px*var(--u)) solid #ffd88a;box-shadow:0 0 0 calc(1px*var(--u)) #0008}
@@ -56,12 +56,20 @@ if(matchMedia('(pointer:coarse)').matches){const r=self.roll=document.getElement
 #tb [data-c=nw]{left:0;top:0;translate:-50% -50%;cursor:nwse-resize}#tb [data-c=ne]{right:0;top:0;translate:50% -50%;cursor:nesw-resize}#tb [data-c=sw]{left:0;bottom:0;translate:-50% 50%;cursor:nesw-resize}#tb [data-c=se]{right:0;bottom:0;translate:50% 50%;cursor:nwse-resize}
 #tb i{position:absolute;display:none;background:#5fe3ff}#tb .gx{top:0;bottom:0;width:calc(1.5px*var(--u))}#tb .gy{left:0;right:0;height:calc(1.5px*var(--u))}
 #tb i b{position:absolute;top:calc(8px*var(--u));left:calc(8px*var(--u));white-space:nowrap;font:600 calc(13px*var(--u))/1.6 Vazirmatn,Tahoma,sans-serif;background:#0b3b46;color:#dff9ff;padding:0 calc(8px*var(--u));border-radius:calc(5px*var(--u))}
+/* a phone only: how to go on. Two sprigs from the same garland as on the wide screens hold the words; they grow in from the lower edge
+   and their gold rises from the stem to the bud, the way the finger goes */
+#up{position:absolute;left:0;right:0;bottom:0;--v:clamp(56px,var(--H)*.105,112px);justify-content:center;align-items:flex-end;gap:clamp(8px,3.4vw,26px);text-align:center;color:#fff;font:italic 500 clamp(20px,5.500vw,30px)/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.02em;text-shadow:0 0 .6em #000b;opacity:0;pointer-events:none;display:none;transition:opacity .6s}
+#up i{display:block;position:relative;height:calc(var(--v) + 16px);aspect-ratio:108/280;margin-bottom:-16px;flex:none;will-change:transform}#up i:last-child{scale:-1 1}#up span{padding-bottom:clamp(20px,var(--H)*.036,38px);white-space:nowrap}#up i::before,#up i::after{content:"";position:absolute;inset:0;background:url(hint-sprig.webp) 50%/contain no-repeat}#up i::before{opacity:.34}
+#up i::after{-webkit-mask:linear-gradient(#0000,#000 28%,#000 48%,#0000 80%) 0 0/100% 260% no-repeat;mask:linear-gradient(#0000,#000 28%,#000 48%,#0000 80%) 0 0/100% 260% no-repeat;-webkit-mask-position:0 -8%;mask-position:0 -8%}
+#up.on i{animation:lift 5.600s cubic-bezier(.3,.1,.3,1) infinite}#up.on i::after{animation:rise 5.600s cubic-bezier(.45,.05,.45,.95) infinite}
+@keyframes rise{0%{-webkit-mask-position:0 -8%;mask-position:0 -8%}88%,100%{-webkit-mask-position:0 112%;mask-position:0 112%}}@keyframes lift{0%{transform:translateY(20px);opacity:0}24%{opacity:1}72%{transform:translateY(0);opacity:1}94%,100%{transform:translateY(-5px);opacity:0}}
+@media(max-aspect-ratio:1/1){#up{display:flex}#title.full #where{display:none!important}}#up.on{opacity:1;transition:opacity 2s}@media(prefers-reduced-motion:reduce){#up.on i,#up.on i::after{animation:none;-webkit-mask:none;mask:none}}
 #load{position:absolute;left:0;bottom:0;height:2px;width:0;background:#c9a35a;transition:width .3s,opacity .6s}
 </style>
 <section id="walk" aria-label="A painting you walk into"><div id="stage">
 <canvas id="c" role="img" aria-label="Oil painting of a bride and groom from behind, holding hands in a dark green candlelit room, facing a gold-framed painting of a couple kissing under a stone arch"></canvas>
 <div id="title"><h1><span>Amanda Setareh</span><span class="n">&amp;</span><span>Adam</span></h1><p>October 30, 2027, San Juan Capistrano, California</p><p class="more" id="where">Inn at the Mission, San Juan Capistrano, California</p><p class="more" id="count"></p><p class="more" id="cue">Scroll to step inside</p><div class="more" id="wick" role="img"><svg aria-hidden="true"></svg><span></span></div></div>
-<div id="hello" hidden></div><div id="load"></div>
+<div id="up" aria-hidden="true"><i></i><span>Swipe up to step inside</span><i></i></div><div id="hello" hidden></div><div id="load"></div>
 </div></section>
 <style>
 /* the first letter: a bridal shower in watercolour. Night turns to morning, canvas to tea-coloured paper */
@@ -86,19 +94,39 @@ if(matchMedia('(pointer:coarse)').matches){const r=self.roll=document.getElement
 #peek::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 47%,#ffdf9ccc,#ffd48a55 20%,#ffd48a00 46%);mix-blend-mode:soft-light;opacity:var(--hov)}
 #seal{position:absolute;inset:0;border:0;background:none;padding:0;cursor:pointer;border-radius:4px;-webkit-tap-highlight-color:transparent}
 #seal::after{content:"";position:absolute;left:50%;top:49.5%;width:44%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);opacity:0;transition:opacity .4s}
-#tea.ready #letter{pointer-events:auto}#seal:focus{outline:none}#tea:not(.open) #seal:focus-visible::after{opacity:1;box-shadow:0 0 0 2px #fff6ec,0 0 0 4px var(--blue)}
+/* a little rose pigment runs out from under the seal, spreads through the damp paper and dries away, to say: here.
+   A mouse that comes near parts the flaps, so then it draws back */
+#seal i,#seal i::before,#seal i::after{position:absolute;pointer-events:none}#seal i{left:0;opacity:calc(1 - var(--hov)*4);top:49.5%;width:100%;aspect-ratio:1;transform:translateY(-50%);mix-blend-mode:multiply;-webkit-mask:radial-gradient(closest-side,#0000 39%,#000 48%);mask:radial-gradient(closest-side,#0000 39%,#000 48%)}
+#seal i::before,#seal i::after{content:"";inset:1%;background:url(tea-bloom.webp) 50%/100% 100%;opacity:0;transform:scale(.5)}
+#tea.ready #seal i::before,#tea.ready #seal i::after{animation:bloom 15s .9s infinite}#tea.ready #seal i::after{--turn:155deg;animation-delay:8.4s}#tea.open #seal i{opacity:0;transition:opacity .3s}
+/* upright there is no mouse to part the flaps, so the two take turns: the pigment dries, the letter stirs, and again (see hand) */
+@media(max-aspect-ratio:1/1){#tea.ready #seal i::before,#tea.ready #seal i::after{animation:bloom2 21s .9s infinite}#tea.ready #seal i::after{animation-delay:11.4s}}
+@keyframes bloom2{0%{opacity:0;transform:rotate(var(--turn,0deg)) scale(.5);animation-timing-function:cubic-bezier(.15,.6,.35,1)}6.4%{opacity:.62}15.7%{opacity:.6}34.3%,100%{opacity:0;transform:rotate(var(--turn,0deg)) scale(1)}}
+@keyframes bloom{0%{opacity:0;transform:rotate(var(--turn,0deg)) scale(.5);animation-timing-function:cubic-bezier(.15,.6,.35,1)}9%{opacity:.62}22%{opacity:.6}48%,100%{opacity:0;transform:rotate(var(--turn,0deg)) scale(1)}}
+/* the music: a small disc of paper with a speaker in ink, and for a moment a few words beside it */
+#snd{position:absolute;right:var(--sr,14px);bottom:var(--sb,14px);display:flex;align-items:center;height:46px;min-width:46px;padding:0;border:0;border-radius:23px;background:#fff8efeb;color:var(--blue);box-shadow:0 2px 12px #7a4b3a45;font:italic 500 18px/1 "Cormorant Garamond",Georgia,serif;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .5s,transform .5s,visibility 0s .5s;-webkit-tap-highlight-color:transparent}
+#snd.on{opacity:1;visibility:visible;transform:none;transition-delay:0s;pointer-events:auto}#snd:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#snd span{max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width .7s cubic-bezier(.4,0,.2,1),opacity .5s,padding .7s cubic-bezier(.4,0,.2,1)}#snd.say span{max-width:12em;opacity:1;padding-left:18px}
+#snd svg{flex:none;width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#snd .w{animation:hum 1.9s ease-in-out infinite}#snd .w+.w{animation-delay:.3s}#snd .x{display:none}#snd.off .w{display:none}#snd.off .x{display:block}
+@keyframes hum{0%,100%{opacity:1}50%{opacity:.3}}#snd.ask{animation:ask 2.4s ease-in-out infinite}@keyframes ask{50%{box-shadow:0 2px 12px #7a4b3a45,0 0 0 7px #fff8ef80}}
+#held{position:absolute;left:var(--x);top:50%;width:74px;height:74px;margin:-37px;border-radius:50%;background:#fff8efe0;box-shadow:0 3px 18px #7a4b3a45;opacity:0;transform:scale(.9);transition:.3s;pointer-events:none;fill:var(--blue)}#tea.held #held{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){#seal i::before,#seal i::after,#snd,#snd .w{animation:none!important}}
+#tea.ready #letter{pointer-events:auto}#seal:focus{outline:none}#tea.tab:not(.open) #seal:focus-visible::after{opacity:1;box-shadow:0 0 0 2px #fff6ec,0 0 0 4px var(--blue)}
 #foot{position:relative;pointer-events:auto;background:#f8e2ce url(tea-paper.webp) 0 0/1440px 533px;padding:0 8.5vw max(30px,4.5vh);font:500 clamp(16px,1.05vw,21px)/1.5 "Cormorant Garamond",Georgia,serif;color:#3d4a68}
 @media(pointer:coarse){#paper{margin-top:calc(var(--H)*-1.8)}#shower .in{height:calc(var(--H)*1.8)}}
 #foot div{opacity:0;transition:opacity 1.4s .3s}#foot.in div{opacity:1}#foot div{border-top:1px solid #34497a40;padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40px}#foot p{margin:0}#foot b{display:block;font-weight:600;color:var(--blue)}
 #foot a{color:inherit;text-decoration:none;white-space:nowrap}#foot a:hover{text-decoration:underline;text-underline-offset:3px}#foot a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 @media(max-aspect-ratio:1/1){#foot{padding:26px 24px 34px;text-align:center}#foot div{flex-direction:column;align-items:center;gap:16px;padding-top:26px}#foot a{display:inline-block;padding:6px 4px}#foot b+a{padding-top:0}}
-@media(max-aspect-ratio:1/1){#tea{--rise:.34}#tea .sky{left:0;width:100%;height:46%;background-size:auto 100%;background-position:14% 0}#tea .txt{left:24px;right:24px;width:auto;text-align:center}#tea .txt h2{font-size:clamp(40px,min(18vw,var(--H)*.092),124px);line-height:.95;max-width:5em;margin:0 auto}#tea .txt p{margin:.7em auto 0;font-size:clamp(18px,min(5.4vw,var(--H)*.0285),36px);line-height:1.3}#foot{box-shadow:0 -5px 26px #7a4b3a38}
+@media(max-aspect-ratio:1/1){#tea{--rise:.34}#tea .sky{left:0;width:100%;height:46%;background-size:auto 100%;background-position:14% 0}#tea .txt{left:24px;right:24px;width:auto;text-align:center}#tea .txt h2{font-size:clamp(40px,min(18vw,var(--H)*.092),124px);line-height:.95;max-width:5em;margin:0 auto}#tea .txt p{margin:.7em auto 0;font-size:clamp(20px,min(6.3vw,var(--H)*.034),42px);line-height:1.26}#foot{box-shadow:0 -5px 26px #7a4b3a38}
 }
 </style>
 <main id="paper"><section id="shower" aria-label="Bridal shower for Amanda Setareh"><div class="in"><div id="tea">
 <div class="sheet"></div><div class="sky"></div>
 <div class="txt"><h2>You’re invited</h2><p>A letter is waiting for you. Touch the seal to open it.</p></div>
-<div id="letter"><div class="leaf"><video id="clip" playsinline preload="none" src="tea-invite.mp4" aria-label="Animated watercolour invitation: Bridal Shower for Amanda Setareh, Saturday, June 19, 2027, 3 to 6 PM"></video><img src="tea-letter.webp" alt=""><div id="peek"></div></div><button id="seal" aria-label="Open the bridal shower invitation"></button></div>
+<div id="letter"><div class="leaf"><video id="clip" playsinline preload="none" src="tea-invite-2.mp4" aria-label="Animated watercolour invitation: afternoon tea, flowers and a little celebration, Bridal Shower for Amanda Setareh, Saturday, June 19, 2027, 3 to 6 PM"></video><img src="tea-letter.webp" alt=""><div id="peek"></div></div><button id="seal" aria-label="Open the bridal shower invitation"><i></i></button></div>
+<svg id="held" viewBox="0 0 74 74" aria-hidden="true"><path d="M30.500 25.200c0-1.300 1.300-2 2.400-1.300l17.300 11.600c1.100.700 1.100 2.200 0 2.900L33 50.100c-1.100.700-2.500 0-2.500-1.300z"/></svg>
+<button id="snd" type="button"><span aria-hidden="true"></span><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M14 20.300c1.400-.200 2.700-.100 4-.200 2-1.500 3.800-3.200 5.900-4.700.200 5 .100 10.200-.100 15.300-2-1.400-3.900-3-5.900-4.600-1.300-.100-2.600 0-3.900-.200-.200-1.900-.100-3.700 0-5.600z"/><path class="w" d="M27.300 19.800c1.700 1.900 1.700 4.600-.100 6.500"/><path class="w" d="M30.300 16.900c3.300 3.400 3.300 8.900-.200 12.300"/><path class="x" d="M28.100 20.400c1.800 1.700 3.500 3.500 5.200 5.300M33.400 20.300c-1.800 1.800-3.600 3.500-5.300 5.400"/></svg></button>
 </div></div>
 </section>
 <footer id="foot" hidden><div><p><b>Bridal Shower for Amanda Setareh</b>Saturday, June 19, 2027, 3 to 6 PM</p><p><b>Where</b><a href="https://www.google.com/maps/search/?api=1&amp;query=9381+Loma+Street+Villa+Park+CA+92861" target="_blank" rel="noopener">9381 Loma Street, Villa Park, CA 92861</a></p><p><b>RSVP by May 31</b><a href="tel:+19493389706">Zora 949-338-9706</a></p></div></footer>
@@ -108,7 +136,7 @@ if(matchMedia('(pointer:coarse)').matches){const r=self.roll=document.getElement
 const $=i=>document.getElementById(i),tea=$('tea'),clip=$('clip'),box=$('letter'),txt=tea.querySelector('.txt'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cl=x=>Math.min(1,Math.max(0,x)),sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
 // the hand over the letter: how close it is, where, and which of the five poses the flaps are in
-let from=0,tabbed=false,over=false,hov=0,hx=0,hy=0,rx=0,ry=0,pose=0,poseAt=0,nudge=0;const peek=$('peek');
+let from=0,tabbed=false,over=false,hov=0,hx=0,hy=0,rx=0,ry=0,pose=0,poseAt=0,born=0;const peek=$('peek');
 // lift: on a phone the sealed letter first slides up over the words. begun: the film may run
 let lift=false,begun=false,open=0,part=0,wet=0,want=0,q=-1,seen='';
 // the letter is laid out at its opened size and shown smaller while it is sealed
@@ -118,6 +146,7 @@ const fit=()=>{const W=tea.clientWidth,H=tea.clientHeight;if(!W)return;const tal
   const t0=H*.115,y0=t0+txt.offsetHeight+H*.055;txt.style.top=t0+'px';h=Math.max(W,Math.min(H*9/16,W*1.12))*16/9;c=Math.min(W*.9*16/9,(H*.965-y0)/.625);ty=Math.max(y0+c/2,Math.min(H*.85,H*.965-c*.125))-H/2;tea.style.setProperty('--x','50%')}
  else{// words on the left, the letter on the right
   txt.style.top=Math.max(12,(H-txt.offsetHeight)/2)+'px';h=Math.min(H*.985,W*.42*16/9);c=Math.min(H*.58,W*.24*16/9);tea.style.setProperty('--x','71%')}
+ const w=h*9/16,e=tall?14:h*.05;tea.style.setProperty('--sr',Math.max(14,(tall?(W-w)/2:W*.29-w/2)+e)+'px');tea.style.setProperty('--sb',Math.max(14,(H-h)/2+e)+'px');
  box.style.height=h+'px';box.style.width=h*9/16+'px';S('--s',c/h);S('--ty',ty+'px')};
 // how far the passage has played, 0 to 1. It runs on its own clock, see the walk
 const walk=()=>{const r=$('shower').querySelector('.in').getBoundingClientRect();q=self.passage??(r.top<=0?1:0);const k=q.toFixed(3);if(k===seen)return;seen=k;const s=(a,b)=>sm(a,b,q).toFixed(3),st=tea.style;
@@ -128,22 +157,28 @@ const walk=()=>{const r=$('shower').querySelector('.in').getBoundingClientRect()
 let read=false;const foot=()=>{const f=$('foot');if(!read&&!self.inSim&&q>.92)try{read=localStorage.getItem('shower-read')==='1'}catch{}
  const on=read&&!want&&(q>.92||!f.hidden&&q>.4);if(f.hidden===on){f.hidden=!on;f.classList.remove('in');on&&requestAnimationFrame(()=>requestAnimationFrame(()=>f.classList.add('in')))}};
 const wasRead=()=>{if(read)return;read=true;if(!self.inSim)try{localStorage.setItem('shower-read','1')}catch{}};
-const begin=()=>{begun=true;const p=clip.play();p&&p.catch(()=>{clip.muted=true;return clip.play()}).catch(()=>shut())};
-const unseal=()=>{if(want){if(!begun)return;clip.paused?clip.play():clip.pause();return}if(q<.9)return;want=1;tea.classList.add('open');lift=tea.clientHeight>tea.clientWidth;begun=false;from=lift?0:[1.1,1.38,1.5,1.63,1.72][pose];clip.currentTime=from;clip.muted=false;
+// the music. It starts with the film, and a page cannot know whether the phone itself is turned down, so for a moment it asks.
+// Where the browser refuses sound, the film runs silent and the words stay until they are touched
+const snd=$('snd'),word=snd.firstChild;let quiet=false,sayTo=0;
+const tell=(t,ms)=>{clearTimeout(sayTo);if(t)word.textContent=t;snd.classList.toggle('say',!!t);if(t&&ms)sayTo=setTimeout(()=>snd.classList.remove('say'),ms)};
+const heard=()=>{snd.classList.toggle('off',clip.muted);snd.setAttribute('aria-label',clip.muted?'Turn the music on':'Turn the music off')};clip.addEventListener('volumechange',heard);heard();
+snd.addEventListener('click',()=>{quiet=clip.muted=!clip.muted;snd.classList.remove('ask');tell('');if(want&&begun&&clip.paused)clip.play()});
+const begin=()=>{begun=true;snd.classList.remove('ask');const p=clip.play();
+ (p||Promise.resolve()).then(()=>{if(!clip.muted)setTimeout(()=>{if(want&&!clip.muted)tell('Turn your sound up',4600)},lift?1500:3200)},e=>{if(!want||clip.muted)throw e;clip.muted=true;return clip.play().then(()=>{snd.classList.add('ask');tell('Tap for sound')})}).catch(()=>shut())};
+const unseal=()=>{if(want){if(!begun)return;clip.paused?clip.play():clip.pause();return}if(q<.9)return;want=1;tea.classList.add('open');lift=tea.clientHeight>tea.clientWidth;begun=false;from=lift?0:[1.1,1.38,1.5,1.63,1.72][pose];clip.currentTime=from;clip.muted=quiet;
  // the touch itself is what allows sound later, so the film is started and held at once
  if(lift){const p=clip.play();p&&p.catch(()=>{});clip.pause()}else begin();$('seal').setAttribute('aria-label','Pause or play the invitation')};
-const shut=()=>{if(!want)return;want=0;begun=false;clip.pause();tea.classList.remove('open','play');pose=0;poseAt=performance.now()+1200;nudge=poseAt+3500;foot();$('seal').setAttribute('aria-label','Open the bridal shower invitation')};
+const shut=()=>{if(!want)return;want=0;begun=false;clip.pause();tell('');tea.classList.remove('open','play');$('seal').firstChild.replaceWith($('seal').firstChild.cloneNode());pose=0;poseAt=performance.now()+1200;foot();$('seal').setAttribute('aria-label','Open the bridal shower invitation')};
 // carry on from the very pose the flaps are in: hold that picture until the film has caught up
 const caught=()=>{if(!want||!begun||tea.classList.contains('play'))return;if(clip.currentTime<from-.06&&clip.seekable.length&&clip.seekable.end(0)>from&&!clip.seeking){clip.currentTime=from;return}if(!clip.seeking&&clip.currentTime>=from-.06)tea.classList.add('play')};
 clip.addEventListener('playing',caught);clip.addEventListener('seeked',caught);clip.addEventListener('timeupdate',caught);clip.addEventListener('canplay',caught);clip.addEventListener('timeupdate',()=>{if(want&&clip.currentTime>28.5)wasRead()});clip.addEventListener('error',()=>{wasRead();shut();foot()});
 clip.addEventListener('ended',()=>{wasRead();shut();foot();const R=self.roll||document.scrollingElement,y=R.scrollTop;setTimeout(()=>{if(Math.abs(R.scrollTop-y)<4&&!want)R.scrollTo({top:R.scrollHeight,behavior:still?'auto':'smooth'})},700)});
-$('seal').addEventListener('click',unseal);addEventListener('keydown',e=>{if(e.key==='Escape')shut();tabbed=e.key==='Tab'});addEventListener('pointerdown',()=>{tabbed=false});
+$('seal').addEventListener('click',unseal);addEventListener('keydown',e=>{if(e.key==='Escape')shut();tabbed=e.key==='Tab';tea.classList.toggle('tab',tabbed)});addEventListener('pointerdown',()=>{tabbed=false;tea.classList.remove('tab')});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clip.pause()});
 const hand=(n,dt)=>{const free=!want&&tea.classList.contains('ready'),near=free&&(over||tabbed&&document.activeElement===$('seal')),e=1-Math.exp(-dt*5.5),t=near?1:0;
  if(Math.abs(t-hov)>.001||Math.abs(rx)+Math.abs(ry)>.01||near){hov+=(t-hov)*e;rx+=((near?-hy*9:0)-rx)*e;ry+=((near?hx*11:0)-ry)*e;const S=box.style;tea.style.setProperty('--hov',(still?0:hov).toFixed(4));S.setProperty('--rx',(still?0:rx).toFixed(2)+'deg');S.setProperty('--ry',(still?0:ry).toFixed(2)+'deg')}
- // left alone, it stirs every few seconds, so a phone gets the hint too
- if(!free||near)nudge=n+4200;const stir=!still&&free&&n>nudge;if(stir&&n>nudge+900)nudge=n+5200;
- const to=near?4:stir&&n<nudge+520?2:0;if((!want||lift&&!begun)&&n-poseAt>105&&pose!==to){pose+=Math.sign(to-pose);poseAt=n;peek.style.backgroundPosition=pose*25+'% 0'}
+ // on a phone: .4 s after the pigment has dried away the flaps part a little and close again, every 10.5 s like the blooms
+ if(!free||tea.clientWidth>=tea.clientHeight)born=0;else if(!born)born=n;const since=born?n-born-8500:-1,to=near?4:!still&&since>=0&&since%10500<620?2:0;if((!want||lift&&!begun)&&n-poseAt>105&&pose!==to){pose+=Math.sign(to-pose);poseAt=n;peek.style.backgroundPosition=pose*25+'% 0'}
  peek.classList.toggle('on',pose>0)};
 box.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=box.getBoundingClientRect();over=true;hx=cl((e.clientX-r.left)/r.width)*2-1;hy=cl((e.clientY-r.top)/r.height)*2-1});box.addEventListener('pointerleave',()=>{over=false});
 let was=0;const tick=n=>{requestAnimationFrame(tick);const dt=Math.min(.05,(n-was)/1000);was=n;walk();
@@ -156,7 +191,8 @@ let was=0;const tick=n=>{requestAnimationFrame(tick);const dt=Math.min(.05,(n-wa
  // dry to clean straight edges, so what shrinks is a whole envelope
  const t=clip.currentTime,w=want&&!lift?sm(0,.34,part)*(1-sm(30.2,31.5,t)):wet+(0-wet)*(1-Math.exp(-dt*10));
  if(Math.abs(w-wet)>.0004||w<.0004&&wet){wet=w<.0004?0:w;tea.style.setProperty('--wet',wet.toFixed(4))}
- hand(n,dt)};
+ hand(n,dt);
+ const film=want&&begun&&part>.9;snd.classList.toggle('on',film&&t<30.4);tea.classList.toggle('held',film&&clip.paused&&t>from+.3&&!clip.ended)};
 const ro=new ResizeObserver(fit);ro.observe(tea);ro.observe(txt); // the words change height when their font arrives
 document.fonts&&document.fonts.ready.then(fit);fit();requestAnimationFrame(tick);
 // fetch the film a little before it is needed
@@ -283,13 +319,14 @@ if(gl){
  let full=false;const DATE=[LN[3].e.textContent,'Saturday, October 30, 2027'];
  {const n=new Date,k=Math.round((Date.UTC(2027,9,30)-Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);$('count').textContent=k>1?k+' days to go':k===1?'Tomorrow':k===0?'Today':'October 30, 2027'}
  // the fuller screen: names, date and place sit on the wall between the cornice and the top of the frame
+ const HINT=44; // room under the place for the words that say how to go on
  const wall=()=>{const W2=innerWidth,H2=$('stage').clientHeight,k=Math.max(W2/W,H2/H),up=(H2-H*k)*(W2/H2>=1.78?.62:.5),bot=up+.213*H*k,mid=W2/2,row=(a,gap,y)=>{let x=mid-(a.reduce((q,l)=>q+l.w,0)+gap*(a.length-1))/2;for(const l of a){l.x=x+l.w/2;l.y=y;x+=l.w+gap}},[a,n,b,d,w,c,q,z]=LN,f=parseFloat(getComputedStyle(a.e).fontSize);
   const line=(x0,x1,y)=>{z.w=x1-x0;if(vine==='gild')VINES.gild=z.w/SHORT>62?LONG:SHORT;z.h=VINES[vine]?z.w/VINES[vine]:44;z.x=(x0+x1)/2;z.y=y;thread(z.w)};
-  if(W2<H2){row([d],0,24);row([a],0,24+(bot-24)*.34);row([n,b],f*.45,24+(bot-24)*.7);vineAt=0;row([w],0,H2-46)}
+  if(W2<H2){row([d],0,24);row([a],0,24+(bot-24)*.34);row([n,b],f*.45,24+(bot-24)*.7);vineAt=0;row([w],0,H2-46-HINT)}
   else{const x0=32+c.w+34,x1=W2-32-d.w-26,t=vine==='gild'?H2/2+(BAR-H/2-.12*(H-H2/k/OVER))*k*OVER:VINES[vine]?Math.max(26,(x1-x0)/VINES[vine]/2+7):26,g=46;row([a,n,b],f*.5,g+(bot-g)*.37);row([w],0,g+(bot-g)*.84);c.x=32+c.w/2;c.y=t;d.x=W2-32-d.w/2;d.y=t;line(x0,x1,t);row([q],0,H2-26)}if(!self.inSim)settle(LN,W2,H2,f)};
  // the places chosen by hand on the phone, the laptop and the monitor, as rules that hold for every screen between and beyond them
  const settle=([a,n,b,d,w,c,q,z],W2,H2,f)=>{for(const l of LN){l.dx=l.dy=0;l.s=1}
-  if(W2<H2){d.y=H2*.1054;a.y=d.y+f*1.04;n.y=b.y=a.y+f*1.09;w.y=H2-Math.max(32,H2*.04);for(const l of[a,n,b,d])l.d=2.76;w.d=1.12}
+  if(W2<H2){d.y=H2*.1054;a.y=d.y+f*1.04;n.y=b.y=a.y+f*1.09;w.y=H2-Math.max(32,H2*.04)-HINT;for(const l of[a,n,b,d])l.d=2.76;w.d=1.12}
   else{a.y=n.y=b.y=H2*.634;w.y=a.y+f*1.1;const t=Math.max(c.y,z.h/2+8,26);c.y=d.y=z.y=t;for(const l of[a,n,b,w])l.d=1.71;for(const l of[c,d,z])l.d=1.2;q.d=1.12}};
  self.simMode=()=>{if(!self.inSim){self.inSim=1;mk=''}};
  // the last year before the wedding, drawn as one thread
@@ -372,17 +409,19 @@ if(gl){
  let lx=0,ly=0;const sway=dt=>{const q=self.arranging?0:1,a=1-Math.exp(-dt*1.5),b=1-Math.exp(-dt*2.2);lx+=(mx*q-lx)*a;ly+=(my*q-ly)*a;tx+=(lx-tx)*b;ty+=(ly-ty)*b;
   // candles: the nearer the hand, the more they give way, slowly, and they take their time to recover
   for(let i=0;i<11;i++){const s=spot[i];let to=0;if(s&&hand2&&!self.arranging&&SHY){const front=i<5,R=(front?150:95)*Math.max(.8,Math.min(1.5,innerHeight/823)),d=Math.hypot(hand2[0]-s[0]/dpr,(hand2[1]-s[1]/dpr)*.8);to=1-sm(R*.18,R,d)}near2[i]+=(to-near2[i])*(1-Math.exp(-dt*(to>near2[i]?1.7:.75)))}};
+ // upright and untouched: show how to go on
+ let shown=false;const hint=(now,to)=>{const on=innerWidth<innerHeight&&to<.003&&now-start>3000;if(on!==shown){shown=on;$('up').classList.toggle('on',on)}};
  function tick(now){requestAnimationFrame(tick);if(force||!$('stage').clientWidth)return; // nothing to draw while the device is hidden
   if(!start)start=now;const dt=Math.min(.05,(now-last)/1000);last=now;const to=where();
   pos=calm||!(pos>=0)?to:pos+(to-pos)*(1-Math.exp(-dt*5));sway(dt);
   if(pos>END-.004)goal=1;else if(pos<END-.022)goal=0;tl=calm?goal:cl(tl+(goal>tl?dt/PASS:goal<tl?-dt*1.7/PASS:0));self.passage=tl;veil=sm(0,.4,tl);
   // once the paper lies over everything the painting can rest
-  if(tl>=1&&rested)return;rested=tl>=1;const at=pos+(1-END)*sm(0,.5,tl);
+  if(tl>=1&&rested)return;rested=tl>=1;const at=pos+(1-END)*sm(0,.5,tl);hint(now,to);
   const i=1;if($('walk').getBoundingClientRect().bottom<0)return;if(dt>.045&&now-start>2500){if(++slow>60&&cap>1.6){cap=Math.max(1.6,Math.min(cap,devicePixelRatio||1)-.4);slow=0}}else slow=Math.max(0,slow-.5);if(!calm&&PACE!=='still')flicker(now);else st.fill(0);draw(at,0,i);text(at)}
  self.heroSeek=(p,i=1,t=2)=>{force=1;draw(p,t,i);text(p)};
  if(!calm)addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=1-e.clientX/innerWidth*2;my=1-e.clientY/innerHeight*2;hand2=[e.clientX,e.clientY]}});document.documentElement.addEventListener('pointerleave',()=>{mx=my=0;hand2=null});
  Promise.all(Object.entries(LY).map(([k,l])=>tex(l,k))).then(()=>Promise.race([document.fonts?Promise.all([document.fonts.load('40px Giovanna'),document.fonts.load('500 20px "Cormorant Garamond"')]):0,new Promise(y=>setTimeout(y,1800))]).catch(()=>{})).then(()=>{$('load').style.opacity=0;requestAnimationFrame(()=>cv.classList.add('on'));self.heroReady=1;if(!self.inSim)setHero(true);requestAnimationFrame(tick);setTimeout(()=>$('stage').classList.add('go'),350)}).catch(e=>{console.error(e);cv.remove();$('load').remove();$('hello').style.opacity=0;$('stage').classList.add('go')});
-}else{cv.remove();$('load').remove();$('stage').classList.add('go')}
+}else{cv.remove();$('load').remove();$('stage').classList.add('go');$('up').classList.add('on')}
 }
 </script><script>
 {
